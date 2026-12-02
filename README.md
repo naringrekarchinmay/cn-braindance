@@ -134,6 +134,10 @@ Tested on Ubuntu 26.04 with Python 3.14.
 
 `secrets/`, `data/`, `logs/`, generated `site/*.json`, saved PDFs and personal configs are excluded by an allowlist `.gitignore`.
 
+## License
+
+[MIT](LICENSE). Visual style inspired by *Cyberpunk 2077*'s HUD; fan project, not affiliated with CD PROJEKT RED.
+
 ## Credits
 
-Visual style inspired by *Cyberpunk 2077*'s HUD; fan project, not affiliated with CD PROJEKT RED. Fonts: Rajdhani, Share Tech Mono and Chakra Petch (Google Fonts). Agent: [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research. Local models via [Ollama](https://ollama.com).
+Fonts: Rajdhani, Share Tech Mono and Chakra Petch (Google Fonts). Agent: [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research. Local models via [Ollama](https://ollama.com).
