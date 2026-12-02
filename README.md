@@ -32,6 +32,10 @@ Morning run (systemd timers): **4:20** projects → **4:30** news → **4:40** r
 
 ## Architecture
 
+<p align="center"><img src="docs/architecture.png" width="100%" alt="CN Braindance architecture: sources → jobs on the ThinkPad → local models / cloud LLM → app, push and Discord"></p>
+
+<details><summary>Text version (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
   subgraph SRC["Sources"]
@@ -96,7 +100,9 @@ flowchart LR
   class SCH,CAN private
 ```
 
-Cyan = runs locally · yellow = cloud LLM · red = private data that never reaches any LLM. ([PNG version](docs/architecture.png))
+</details>
+
+Diagram source: [`docs/make_architecture.py`](docs/make_architecture.py) → `docs/architecture.html` → PNG.
 
 **Design decisions worth knowing**
 
@@ -140,4 +146,4 @@ Tested on Ubuntu 26.04 with Python 3.14.
 
 ## Credits
 
-Fonts: Rajdhani, Share Tech Mono and Chakra Petch (Google Fonts). Agent: [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research. Local models via [Ollama](https://ollama.com).
+Fonts: Rajdhani, Share Tech Mono and Chakra Petch (Google Fonts). Diagram icons: [Simple Icons](https://simpleicons.org) (CC0) and [Tabler Icons](https://tabler.io/icons) (MIT); brand logos belong to their owners. Agent: [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research. Local models via [Ollama](https://ollama.com).
