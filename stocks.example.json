@@ -1,0 +1,22 @@
+{
+  "_help": "Copy to stocks.json. Your watchlist: edit tickers/groups freely; facts only, no recommendations.",
+  "channel": "stocks-update",
+  "alert_pct": 5,
+  "benchmark": "SMH",
+  "groups": {
+    "Chips": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "TSM"
+    ],
+    "Cloud": [
+      "MSFT",
+      "GOOGL",
+      "AMZN"
+    ],
+    "Benchmark": [
+      "SMH"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=CN Braindance web + push API (127.0.0.1:8080, exposed via tailscale serve)
+
+[Service]
+WorkingDirectory=@APP_DIR@
+ExecStart="@APP_DIR@/.venv/bin/python" "@APP_DIR@/server.py"
+Restart=always
+Nice=10
+
+[Install]
+WantedBy=default.target

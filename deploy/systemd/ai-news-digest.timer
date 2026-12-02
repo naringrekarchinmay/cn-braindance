@@ -1,0 +1,9 @@
+[Unit]
+Description=Build AI Morning Brief daily at 4:30 (ready by 5)
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

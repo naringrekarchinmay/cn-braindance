@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@600;800&family=Share+Tech+Mono&family=Chakra+Petch:wght@400;600&family=Oxanium:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --page: #e9e7e1; --ink: #1a1a1a; --sub: #666; }
+  @media (prefers-color-scheme: dark) { :root { --page: #0d0d0f; --ink: #e8e8e8; --sub: #999; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 24px 16px 60px; }
+  .wrap > h1 { font: 700 26px/1.2 Rajdhani, sans-serif; letter-spacing: .04em; margin: 0 0 4px; }
+  .wrap > p { color: var(--sub); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 28px; justify-items: center; }
+  .opt { width: 100%; max-width: 360px; }
+  .opt h2 { font: 700 20px/1.2 Rajdhani, sans-serif; margin: 0; letter-spacing: .03em; }
+  .opt .note { color: var(--sub); font-size: 13px; margin: 2px 0 10px; min-height: 40px; }
+  .phone { width: 100%; height: 720px; border-radius: 44px; border: 10px solid #111; overflow: hidden; position: relative; }
+  .scr { height: 100%; overflow-y: auto; padding: 44px 16px 24px; scrollbar-width: none; }
+  .scr::-webkit-scrollbar { display: none; }
+  a { color: inherit; }
+
+  /* ── A: Street HUD — black, yellow primary, cyan data, cut corners ── */
+  .A { background: #0a0a0c; color: #e9e9e4; font-family: Rajdhani, sans-serif; }
+  .A .top { display: flex; justify-content: space-between; font: 12px 'Share Tech Mono', monospace; color: #00f0ff; letter-spacing: .08em; }
+  .A h3 { font: 700 34px/1 Rajdhani; color: #fcee0a; text-transform: uppercase; margin: 10px 0 2px; letter-spacing: .02em; }
+  .A .stamp { font: 12px 'Share Tech Mono'; color: #8a8a80; margin-bottom: 16px; }
+  .A .brief { background: #fcee0a; color: #0a0a0c; padding: 12px 14px 12px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); margin-bottom: 18px; }
+  .A .brief b { font: 700 13px 'Share Tech Mono'; letter-spacing: .12em; display: block; margin-bottom: 4px; }
+  .A .brief li { font-weight: 600; font-size: 15px; line-height: 1.3; margin: 5px 0; }
+  .A .brief ul { margin: 0; padding-left: 16px; }
+  .A .tabs { display: flex; gap: 6px; margin-bottom: 12px; font: 12px 'Share Tech Mono'; }
+  .A .tabs span { border: 1px solid #3a3a3a; padding: 3px 9px; color: #aaa; }
+  .A .tabs span.on { border-color: #00f0ff; color: #00f0ff; }
+  .A .card { border: 1px solid #2c2c2c; border-left: 3px solid #fcee0a; padding: 11px 13px; margin-bottom: 10px; background: #111114; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+  .A .card.hot { border-left-color: #ff003c; }
+  .A .card a { font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; display: block; }
+  .A .card p { font-family: 'Chakra Petch'; font-size: 13.5px; color: #c4c4bc; margin: 6px 0 8px; line-height: 1.45; }
+  .A .meta { display: flex; justify-content: space-between; font: 11.5px 'Share Tech Mono'; color: #00f0ff; }
+  .A .bars { letter-spacing: 1px; color: #fcee0a; }
+
+  /* ── B: Corpo — near-black, red signal, hairlines, restrained ── */
+  .B { background: #0c0b0b; color: #e6e1df; font-family: 'Chakra Petch', sans-serif; }
+  .B .top { display: flex; justify-content: space-between; font: 11px 'Share Tech Mono'; color: #7d7572; letter-spacing: .15em; border-bottom: 1px solid #2a2524; padding-bottom: 8px; }
+  .B h3 { font: 600 13px 'Share Tech Mono'; color: #ff003c; letter-spacing: .3em; margin: 18px 0 4px; }
+  .B .big { font: 600 30px/1.1 Oxanium, sans-serif; margin: 0 0 18px; }
+  .B .big span { color: #ff003c; }
+  .B .brief { border: 1px solid #ff003c; padding: 12px 14px; margin-bottom: 20px; position: relative; }
+  .B .brief::before { content: "PRIORITY"; position: absolute; top: -9px; left: 10px; background: #0c0b0b; padding: 0 6px; font: 11px 'Share Tech Mono'; color: #ff003c; letter-spacing: .2em; }
+  .B .brief div { display: grid; grid-template-columns: 22px 1fr; font-size: 14px; line-height: 1.4; margin: 6px 0; }
+  .B .brief i { font-style: normal; font: 12px 'Share Tech Mono'; color: #ff003c; padding-top: 2px; }
+  .B .row { border-top: 1px solid #231f1e; padding: 13px 0; display: grid; grid-template-columns: 30px 1fr; gap: 6px; }
+  .B .n { font: 600 20px Oxanium; color: #3a3332; }
+  .B .row.hot .n { color: #ff003c; }
+  .B .row a { font-weight: 600; font-size: 16px; line-height: 1.25; text-decoration: none; }
+  .B .row p { font-size: 13px; color: #a39b98; margin: 5px 0 6px; line-height: 1.45; }
+  .B .meta { font: 11px 'Share Tech Mono'; color: #7d7572; letter-spacing: .08em; }
+
+  /* ── C: Netrunner — cyan on deep blue, scanlines, terminal ── */
+  .C { background: #04121a; color: #bdf6ff; font-family: 'Share Tech Mono', monospace; position: relative; }
+  .C::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,240,255,.045) 0 1px, transparent 1px 3px); }
+  .C .top { font-size: 11px; color: #1ec8d8; letter-spacing: .1em; }
+  .C h3 { font: 800 26px Orbitron, sans-serif; color: #00f0ff; margin: 12px 0 0; letter-spacing: .04em; text-shadow: 2px 0 #ff003c, -2px 0 rgba(0,240,255,.4); }
+  .C .stamp { font-size: 12px; color: #4e8f99; margin: 4px 0 16px; }
+  .C .brief { border: 1px solid #0b6e7a; background: rgba(0,240,255,.05); padding: 10px 12px; margin-bottom: 16px; font-size: 13px; line-height: 1.45; }
+  .C .brief .p { color: #00f0ff; }
+  .C .brief div { margin: 6px 0; }
+  .C .card { border-left: 2px solid #00f0ff; padding: 4px 0 4px 12px; margin: 0 0 16px; }
+  .C .card .id { font-size: 11px; color: #ff003c; letter-spacing: .1em; }
+  .C .card a { font: 600 15px/1.3 'Chakra Petch', sans-serif; color: #e6fdff; text-decoration: none; display: block; margin: 2px 0; }
+  .C .card p { font-size: 12.5px; color: #7fc9d3; margin: 4px 0; line-height: 1.5; }
+  .C .card .meta { font-size: 11px; color: #3f8792; }
+
+  /* ── D: Menu Yellow — yellow canvas, black type, red accents ── */
+  .D { background: #fcee0a; color: #0a0a0a; font-family: Rajdhani, sans-serif; }
+  .D .top { display: flex; justify-content: space-between; font: 12px 'Share Tech Mono'; letter-spacing: .1em; }
+  .D h3 { font: 700 40px/.95 Rajdhani; text-transform: uppercase; margin: 14px 0 6px; }
+  .D h3 span { background: #0a0a0a; color: #fcee0a; padding: 0 6px; }
+  .D .stamp { font: 12px 'Share Tech Mono'; margin-bottom: 16px; }
+  .D .brief { background: #0a0a0a; color: #fcee0a; padding: 12px 14px; margin-bottom: 18px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
+  .D .brief b { font: 12px 'Share Tech Mono'; letter-spacing: .15em; color: #ff003c; }
+  .D .brief li { font-weight: 600; font-size: 15px; line-height: 1.3; margin: 6px 0; color: #f4f4f0; }
+  .D .brief ul { margin: 4px 0 0; padding-left: 16px; }
+  .D .card { border-top: 3px solid #0a0a0a; padding: 10px 0 12px; }
+  .D .card a { font-weight: 700; font-size: 19px; line-height: 1.15; text-decoration: none; text-transform: uppercase; display: block; }
+  .D .card p { font-family: 'Chakra Petch'; font-size: 13.5px; margin: 6px 0; line-height: 1.45; }
+  .D .meta { font: 11.5px 'Share Tech Mono'; display: flex; gap: 8px; }
+  .D .tag { background: #0a0a0a; color: #fcee0a; padding: 0 5px; }
+  .D .tag.hot { background: #ff003c; color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI Morning Brief — design options</h1>
+  <p>Four Cyberpunk-inspired directions, same real content. Scroll inside each phone. Pick one, or mix parts ("A's cards with C's header").</p>
+  <div class="grid">
+
+    <div class="opt">
+      <h2>A · Street HUD</h2>
+      <div class="note">Black with signature yellow, cyan data readouts, cut-corner cards. Closest to the in-game HUD.</div>
+      <div class="phone"><div class="scr A">
+        <div class="top"><span>// NC-FEED v0.1</span><span>WED 30.09 · 05:00</span></div>
+        <h3>AI Morning Brief</h3>
+        <div class="stamp">30 SIGNALS · LAST 24H · 13 SOURCES</div>
+        <div class="brief"><b>&gt; WHAT TO KNOW</b><ul>
+          <li>OpenAI ships GPT-6.1 Sol: near-Astra coding at 1/5 the price</li>
+          <li>Google unveils Gemini 4 Argon, restricted to trusted cyber defenders</li>
+          <li>FTC opens sweeping probe into OpenAI, Anthropic and other labs</li></ul></div>
+        <div class="tabs"><span class="on">ALL</span><span>MODELS</span><span>BUSINESS</span><span>POLICY</span></div>
+        <div class="card hot"><a href="#">OpenAI releases GPT-6.1 Sol: near-Astra coding and computer use</a>
+          <p>New model hits near-Astra performance in agentic coding and computer use at one-fifth the token price.</p>
+          <div class="meta"><span>MARKTECHPOST · 3H</span><span class="bars">▮▮▮▮▮</span></div></div>
+        <div class="card hot"><a href="#">Google announces Gemini 4 — only "trusted cyber defenders" get it</a>
+          <p>Next-gen model strong in legal, finance and security work; access gated over misuse risk.</p>
+          <div class="meta"><span>THE VERGE +4 · 5H</span><span class="bars">▮▮▮▮▮</span></div></div>
+        <div class="card"><a href="#">Valor, Atreides and Sequoia back Flow Engineering at $750M</a>
+          <p>Startup bringing AI agents to hardware design raises at a $750M valuation.</p>
+          <div class="meta"><span>TECHCRUNCH · 6H</span><span class="bars">▮▮▮▮▯</span></div></div>
+        <div class="card"><a href="#">FTC launches sweeping probe into OpenAI, Anthropic and others</a>
+          <p>Regulator seeks information on data practices and competition across frontier labs.</p>
+          <div class="meta"><span>ARS TECHNICA · 8H</span><span class="bars">▮▮▮▮▯</span></div></div>
+      </div></div>
+    </div>
+
+    <div class="opt">
+      <h2>B · Corpo</h2>
+      <div class="note">Near-black, red signal color, thin rules, numbered list. The most readable and calm of the four.</div>
+      <div class="phone"><div class="scr B">
+        <div class="top"><span>DAILY INTEL</span><span>30.09.2026</span></div>
+        <h3>BRIEFING / 05:00</h3>
+        <div class="big">AI news, <span>last 24h</span></div>
+        <div class="brief">
+          <div><i>01</i>OpenAI ships GPT-6.1 Sol: near-Astra coding at 1/5 the price</div>
+          <div><i>02</i>Google unveils Gemini 4 Argon, restricted to trusted cyber defenders</div>
+          <div><i>03</i>FTC opens sweeping probe into OpenAI, Anthropic and other labs</div></div>
+        <div class="row hot"><span class="n">01</span><div><a href="#">OpenAI releases GPT-6.1 Sol: near-Astra coding and computer use</a>
+          <p>New model hits near-Astra performance in agentic coding and computer use at one-fifth the token price.</p>
+          <div class="meta">MARKTECHPOST · 3H AGO · MODELS</div></div></div>
+        <div class="row hot"><span class="n">02</span><div><a href="#">Google announces Gemini 4 — only "trusted cyber defenders" get it</a>
+          <p>Next-gen model strong in legal, finance and security work; access gated over misuse risk.</p>
+          <div class="meta">THE VERGE +4 · 5H AGO · MODELS</div></div></div>
+        <div class="row"><span class="n">03</span><div><a href="#">Valor, Atreides and Sequoia back Flow Engineering at $750M</a>
+          <p>Startup bringing AI agents to hardware design raises at a $750M valuation.</p>
+          <div class="meta">TECHCRUNCH · 6H AGO · BUSINESS</div></div></div>
+        <div class="row"><span class="n">04</span><div><a href="#">FTC launches sweeping probe into OpenAI, Anthropic and others</a>
+          <p>Regulator seeks information on data practices and competition across frontier labs.</p>
+          <div class="meta">ARS TECHNICA · 8H AGO · POLICY</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="opt">
+      <h2>C · Netrunner</h2>
+      <div class="note">Cyan on deep blue, scanlines, glitch title, terminal type. Most "hacker"; densest to read.</div>
+      <div class="phone"><div class="scr C">
+        <div class="top">&gt; jack_in --feed=ai --window=24h</div>
+        <h3>AI//BRIEF</h3>
+        <div class="stamp">[OK] 30 packets decrypted · 05:00:00</div>
+        <div class="brief">
+          <div><span class="p">&gt;&gt;</span> OpenAI ships GPT-6.1 Sol: near-Astra coding at 1/5 the price</div>
+          <div><span class="p">&gt;&gt;</span> Google unveils Gemini 4 Argon, restricted to trusted cyber defenders</div>
+          <div><span class="p">&gt;&gt;</span> FTC opens sweeping probe into OpenAI, Anthropic and other labs</div></div>
+        <div class="card"><div class="id">0x01 · PRIORITY 5</div><a href="#">OpenAI releases GPT-6.1 Sol: near-Astra coding and computer use</a>
+          <p>New model hits near-Astra performance in agentic coding and computer use at one-fifth the token price.</p>
+          <div class="meta">src: marktechpost · t-3h</div></div>
+        <div class="card"><div class="id">0x02 · PRIORITY 5</div><a href="#">Google announces Gemini 4 — only "trusted cyber defenders" get it</a>
+          <p>Next-gen model strong in legal, finance and security work; access gated over misuse risk.</p>
+          <div class="meta">src: theverge +4 · t-5h</div></div>
+        <div class="card"><div class="id">0x03 · PRIORITY 4</div><a href="#">Valor, Atreides and Sequoia back Flow Engineering at $750M</a>
+          <p>Startup bringing AI agents to hardware design raises at a $750M valuation.</p>
+          <div class="meta">src: techcrunch · t-6h</div></div>
+        <div class="card"><div class="id">0x04 · PRIORITY 4</div><a href="#">FTC launches sweeping probe into OpenAI, Anthropic and others</a>
+          <p>Regulator seeks information on data practices and competition across frontier labs.</p>
+          <div class="meta">src: arstechnica · t-8h</div></div>
+      </div></div>
+    </div>
+
+    <div class="opt">
+      <h2>D · Menu Yellow</h2>
+      <div class="note">Full yellow canvas, heavy black type, red for top stories. Loud, like the game's menus and posters.</div>
+      <div class="phone"><div class="scr D">
+        <div class="top"><span>// DAILY</span><span>30.09 · 05:00</span></div>
+        <h3>AI <span>Brief</span></h3>
+        <div class="stamp">30 STORIES · LAST 24 HOURS</div>
+        <div class="brief"><b>WHAT TO KNOW</b><ul>
+          <li>OpenAI ships GPT-6.1 Sol: near-Astra coding at 1/5 the price</li>
+          <li>Google unveils Gemini 4 Argon, restricted to trusted cyber defenders</li>
+          <li>FTC opens sweeping probe into OpenAI, Anthropic and other labs</li></ul></div>
+        <div class="card"><a href="#">OpenAI releases GPT-6.1 Sol</a>
+          <p>Near-Astra performance in agentic coding and computer use at one-fifth the token price.</p>
+          <div class="meta"><span class="tag hot">TOP</span><span>MARKTECHPOST · 3H</span></div></div>
+        <div class="card"><a href="#">Google announces Gemini 4 Argon</a>
+          <p>Strong in legal, finance and security work; access gated to trusted cyber defenders.</p>
+          <div class="meta"><span class="tag hot">TOP</span><span>THE VERGE +4 · 5H</span></div></div>
+        <div class="card"><a href="#">Flow Engineering raises at $750M</a>
+          <p>Startup bringing AI agents to hardware design, backed by Valor, Atreides and Sequoia.</p>
+          <div class="meta"><span class="tag">BUSINESS</span><span>TECHCRUNCH · 6H</span></div></div>
+        <div class="card"><a href="#">FTC probes OpenAI, Anthropic and others</a>
+          <p>Regulator seeks information on data practices and competition across frontier labs.</p>
+          <div class="meta"><span class="tag">POLICY</span><span>ARS TECHNICA · 8H</span></div></div>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

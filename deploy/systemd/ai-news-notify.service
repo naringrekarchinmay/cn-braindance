@@ -1,0 +1,14 @@
+[Unit]
+StartLimitIntervalSec=1h
+StartLimitBurst=4
+Description=Send CN Braindance push notification
+
+[Service]
+Type=oneshot
+WorkingDirectory=@APP_DIR@
+ExecStartPre="@APP_DIR@/wait_net.sh"
+ExecStart="@APP_DIR@/.venv/bin/python" "@APP_DIR@/push.py"
+Restart=on-failure
+RestartSec=2min
+StandardOutput=append:@APP_DIR@/logs/notify.log
+StandardError=inherit

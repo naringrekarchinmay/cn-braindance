@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Braindance">
+<title>CN Braindance</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c; --panel: #111114; --line: #2c2c2c; --text: #e9e9e4; --dim: #c4c4bc; --mute: #8a8a80;
+    --yellow: #fcee0a; --cyan: #00f0ff; --red: #ff003c;
+    --mono: 'Share Tech Mono', ui-monospace, monospace; --head: Rajdhani, system-ui, sans-serif; --body: 'Chakra Petch', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--head); }
+  main { max-width: 680px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 40px); }
+  .top { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--cyan); letter-spacing: .08em; }
+  h1 { font: 700 36px/1 var(--head); color: var(--yellow); text-transform: uppercase; margin: 12px 0 4px; letter-spacing: .02em; }
+  .stamp { font: 12px var(--mono); color: var(--mute); margin-bottom: 18px; letter-spacing: .04em; }
+  .stamp.stale { color: var(--red); }
+
+  .brief { background: var(--yellow); color: #0a0a0c; padding: 13px 16px 12px; margin-bottom: 20px;
+           clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+  .brief b { font: 700 13px var(--mono); letter-spacing: .12em; display: block; margin-bottom: 4px; }
+  .brief ul { margin: 0; padding-left: 18px; }
+  .brief li { font-weight: 600; font-size: 16px; line-height: 1.3; margin: 6px 0; }
+
+  .tabs { display: flex; gap: 6px; margin: 0 -16px 14px; padding: 0 16px 2px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { font: 12px var(--mono); letter-spacing: .06em; background: none; color: #aaa; border: 1px solid #3a3a3a;
+                 padding: 5px 10px; white-space: nowrap; cursor: pointer; border-radius: 0; }
+  .tabs button.on { border-color: var(--cyan); color: var(--cyan); }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--yellow); padding: 12px 14px;
+          margin-bottom: 10px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+  .card.hot { border-left-color: var(--red); }
+  .card > a { font-weight: 700; font-size: 19px; line-height: 1.2; color: var(--text); text-decoration: none; display: block; }
+  .card > a:active { color: var(--yellow); }
+  .card p { font: 14px/1.5 var(--body); color: var(--dim); margin: 7px 0 9px; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--cyan); letter-spacing: .03em; }
+  .bars { color: var(--yellow); letter-spacing: 1px; white-space: nowrap; }
+  .card.hot .bars { color: var(--red); }
+  details { margin-top: 8px; border-top: 1px dashed #333; padding-top: 6px; }
+  summary { font: 12px var(--mono); color: var(--mute); cursor: pointer; list-style: none; letter-spacing: .04em; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; color: var(--cyan); }
+  details[open] summary::before { content: "− "; }
+  details a { display: block; font: 13px/1.35 var(--body); color: var(--dim); text-decoration: none; padding: 6px 0; border-bottom: 1px solid #1f1f22; }
+  details a span { font: 11px var(--mono); color: var(--cyan); display: block; letter-spacing: .05em; }
+  .empty { font: 14px var(--mono); color: var(--mute); text-align: center; padding: 48px 0; }
+  .alert { display: block; width: 100%; margin: 0 0 16px; padding: 10px 12px; font: 13px var(--mono); letter-spacing: .08em;
+           background: none; color: var(--cyan); border: 1px solid var(--cyan); cursor: pointer; border-radius: 0; text-align: left; }
+  .alert::before { content: "▶ "; }
+  .alert.done { color: var(--mute); border-color: #333; }
+  .sec { font: 13px var(--mono); color: var(--yellow); letter-spacing: .12em; margin: 22px 0 10px; }
+  .sec:first-of-type { margin-top: 4px; }
+  .sub { font: 12px var(--mono); color: var(--mute); margin: -4px 0 8px; letter-spacing: .03em; }
+  .why { font: 600 14px/1.4 var(--body); color: var(--cyan); margin: 7px 0 0; }
+  .why::before { content: "▸ "; }
+  .chip { font: 11px var(--mono); color: #0a0a0c; background: var(--cyan); padding: 1px 6px; letter-spacing: .06em; margin-right: 6px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .actions a, .actions button { font: 12px var(--mono); letter-spacing: .06em; padding: 7px 10px; text-decoration: none; cursor: pointer;
+                                border-radius: 0; background: none; color: var(--text); border: 1px solid #444; }
+  .actions .go { color: #0a0a0c; background: var(--yellow); border-color: var(--yellow); }
+  .actions button[disabled] { color: var(--mute); border-color: #333; background: none; cursor: default; }
+  .deep { margin-top: 10px; }
+  .deep h4 { font: 12px var(--mono); color: var(--yellow); letter-spacing: .1em; margin: 12px 0 4px; }
+  .deep p, .deep li { font: 14px/1.5 var(--body); color: var(--dim); margin: 4px 0; }
+  .deep ul { margin: 0; padding-left: 18px; }
+  .deep .try { border-left: 3px solid var(--yellow); padding: 4px 0 4px 10px; color: var(--text); }
+  .deep dt { font: 600 13px var(--body); color: var(--text); margin-top: 6px; }
+  .deep dd { font: 13px/1.45 var(--body); color: var(--dim); margin: 0; }
+  /* ── HUD: stats + tab bar (every screen) ── */
+  .hud { display: grid; grid-template-columns: auto auto 1fr auto; align-items: end; gap: 6px 22px; }
+  .stat { display: flex; align-items: baseline; gap: 6px; }
+  .stat b { font: 600 26px/1 var(--head); color: var(--text); }
+  .stat span { font: 600 13px/1.05 var(--head); letter-spacing: .06em; color: var(--dim); text-transform: uppercase; }
+  .stat.cred b, .stat.cred span { color: var(--cyan); }
+  .stat.money { grid-column: 4; justify-self: end; }
+  .stat.money b { color: var(--yellow); font-size: 22px; }
+  .stat.money span { color: var(--yellow); }
+  .nav { grid-column: 1 / -1; display: flex; gap: 2px; margin: 8px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none;
+         border-bottom: 1px solid var(--line); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font: 600 15px var(--head); letter-spacing: .08em; color: var(--dim); text-decoration: none; padding: 8px 10px 7px;
+           border-bottom: 2px solid transparent; white-space: nowrap; }
+  .nav a.on { color: var(--yellow); border-bottom-color: var(--yellow); }
+  .nav a:hover { color: var(--text); }
+  .nav a .lock { color: var(--red); font-size: 11px; margin-left: 3px; }
+  .hud + * { margin-top: 16px; }
+  main > .view { margin-top: 16px; }
+  @media (max-width: 899px) { .view > aside + section { margin-top: 18px; } }
+
+  /* ── Hub ── */
+  .hub-title .top { margin-bottom: 2px; }
+  .hub-title h1 { margin: 0; }
+  .hub-title .stamp { margin: 6px 0 0; }
+  .hub-map { display: block; width: 100%; max-width: 460px; margin: 10px auto 0; overflow: visible; }
+  .hub-map .wire { fill: none; stroke: #34343a; stroke-width: 2; }
+  .hub-map .wire.live { stroke: #4a4a1a; }
+  .hub-map .node { cursor: pointer; }
+  .hub-map .node .shell { fill: #0f0f12; stroke: #3a3a40; stroke-width: 1.5; transition: fill .15s, stroke .15s; }
+  .hub-map .node .tab { fill: #0a0a0c; stroke: #3a3a40; stroke-width: 1.2; }
+  .hub-map .node:hover .shell, .hub-map .node:focus-visible .shell { fill: #16160c; stroke: var(--yellow); }
+  .hub-map .node:active .shell { fill: #22220e; }
+  .hub-map .node:focus { outline: none; }
+  .hub-map .lbl { font: 700 20px var(--head); letter-spacing: .08em; fill: var(--text); text-anchor: middle; }
+  .hub-map .val { font: 600 34px var(--head); fill: var(--yellow); text-anchor: middle; }
+  .hub-map .unit { font: 11px var(--mono); letter-spacing: .1em; fill: var(--mute); text-anchor: middle; }
+  .hub-map .code { font: 8px var(--mono); letter-spacing: .1em; fill: #55554f; text-anchor: middle; }
+  .hub-map .node.warn .val { fill: var(--red); }
+  .hub-map .node.locked { cursor: default; }
+  .hub-map .node.locked .shell { fill: #0c0c0e; stroke: #2a2a2e; stroke-dasharray: 4 4; }
+  .hub-map .node.locked .lbl { fill: #6a6a64; }
+  .hub-map .node.locked .val { fill: var(--red); font-size: 18px; letter-spacing: .12em; }
+  .hub-map .core .shell { fill: #0d0d10; stroke: #3a3a40; stroke-width: 1.5; }
+  .hub-map .core .big { font: 600 26px var(--head); fill: var(--text); text-anchor: middle; }
+  .hub-map .core .ok { font: 12px var(--mono); letter-spacing: .12em; text-anchor: middle; fill: var(--cyan); }
+  .hub-map .core .ok.bad { fill: var(--red); }
+  .hub-side { font: 12px var(--mono); letter-spacing: .05em; color: var(--mute); }
+  .hub-side h3 { font: 13px var(--mono); color: var(--yellow); letter-spacing: .12em; margin: 18px 0 6px; font-weight: 400; }
+  .hub-side .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .hub-side .row b { font-weight: 400; color: var(--cyan); }
+  .hub-side .row b.bad { color: var(--red); }
+  .hub-side p { font: 14px/1.45 var(--body); color: var(--dim); margin: 0; letter-spacing: 0; }
+
+  /* ── System screen ── */
+  .panel h3 { font: 13px var(--mono); color: var(--yellow); letter-spacing: .12em; margin: 0 0 10px; font-weight: 400; }
+  .panel .big { font: 600 44px/1 var(--head); color: var(--text); }
+  .panel .big small { font: 14px var(--mono); color: var(--mute); margin-left: 6px; letter-spacing: .06em; }
+  .kv { display: flex; justify-content: space-between; gap: 10px; font: 12px var(--mono); letter-spacing: .05em; color: var(--mute);
+        padding: 6px 0; border-bottom: 1px solid #1f1f22; }
+  .kv b { font-weight: 400; color: var(--text); text-align: right; }
+  .kv b.ok { color: var(--cyan); } .kv b.bad { color: var(--red); } .kv b.wn { color: var(--yellow); }
+  .seg { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; margin: 8px 0 4px; }
+  .seg i { height: 10px; background: #232327; }
+  .seg i.on { background: var(--cyan); } .seg.wn i.on { background: var(--yellow); } .seg.bad i.on { background: var(--red); }
+  .spark { display: block; width: 100%; height: 64px; margin: 10px 0 2px; }
+  .spark .ln { fill: none; stroke: var(--cyan); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .spark .ar { fill: rgba(0, 240, 255, .08); }
+  .spark .hot { stroke: var(--red); stroke-dasharray: 3 3; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .axis { display: flex; justify-content: space-between; font: 11px var(--mono); color: #55554f; letter-spacing: .05em; }
+  .grid .wide { grid-column: 1 / -1; }
+  .job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid #1f1f22; }
+  .job:last-child { border-bottom: 0; }
+  .job .nm { font: 700 18px var(--head); letter-spacing: .04em; }
+  .job .when { font: 12px var(--mono); color: var(--mute); letter-spacing: .04em; }
+  .job .sum { font: 13px var(--body); color: var(--dim); grid-column: 1 / -1; }
+  .job .err { font: 12px var(--mono); color: var(--red); grid-column: 1 / -1; }
+  .job details, .job .dots { grid-column: 1 / -1; }
+  .job pre { margin: 6px 0 0; font: 11px/1.5 var(--mono); color: #8a8a80; white-space: pre-wrap; word-break: break-word;
+             background: #0a0a0c; border: 1px solid #1f1f22; padding: 8px; max-height: 220px; overflow: auto; }
+  .tag { font: 11px var(--mono); letter-spacing: .08em; padding: 2px 7px; color: #0a0a0c; background: var(--cyan); align-self: start; }
+  .tag.fail { background: var(--red); color: #fff; } .tag.warn { background: var(--yellow); } .tag.run { background: none; color: var(--yellow); border: 1px solid var(--yellow); }
+  .tag.none { background: #2a2a2e; color: var(--mute); }
+  .dots { display: flex; gap: 3px; align-items: center; font: 11px var(--mono); color: #55554f; letter-spacing: .05em; }
+  .dots i { width: 10px; height: 10px; background: var(--cyan); display: inline-block; }
+  .dots i.fail { background: var(--red); } .dots i.warn { background: var(--yellow); }
+  .sysact { display: grid; gap: 8px; margin: 14px 0 6px; }
+  .sysact button { font: 13px var(--mono); letter-spacing: .08em; padding: 10px 12px; text-align: left; cursor: pointer; border-radius: 0;
+                   background: none; color: var(--yellow); border: 1px solid var(--yellow); }
+  .sysact button::before { content: "▶ "; }
+  .sysact button[disabled] { color: var(--mute); border-color: #333; cursor: default; }
+  .verdict { font: 700 22px/1.15 var(--head); letter-spacing: .05em; color: var(--cyan); margin: 4px 0 2px; }
+  .verdict.bad { color: var(--red); } .verdict.wn { color: var(--yellow); }
+
+  /* ── Projects screen ── */
+  .card.repo.active { border-left-color: var(--yellow); }
+  .card.repo.recent { border-left-color: var(--cyan); }
+  .card.repo.dormant { border-left-color: #3a3a40; }
+  .lbl2 { font: 11px var(--mono); color: var(--mute); letter-spacing: .12em; margin: 10px 0 2px; }
+  .status { font: 14px/1.45 var(--body); color: var(--cyan); margin: 0; }
+  .next { font: 14px/1.5 var(--body); color: var(--text); border-left: 3px solid var(--yellow); padding: 4px 0 4px 10px; margin: 2px 0 0; }
+  .langs { font: 11px var(--mono); color: var(--mute); letter-spacing: .05em; margin-top: 8px; }
+  .plist a { display: block; font: 13px/1.35 var(--body); color: var(--dim); text-decoration: none; padding: 5px 0; border-bottom: 1px solid #1f1f22; }
+  .plist a:hover { color: var(--yellow); }
+  .plist a span { font: 11px var(--mono); color: var(--cyan); letter-spacing: .05em; margin-right: 6px; }
+  .commit { display: grid; grid-template-columns: 58px 1fr; gap: 8px; font: 12px/1.4 var(--body); color: var(--dim); padding: 4px 0; text-decoration: none; }
+  .commit b { font: 11px var(--mono); color: var(--mute); font-weight: 400; }
+  details .commit { border: 0; display: grid; }
+
+  /* ── Schedule screen ── */
+  .day { margin: 0 0 18px; }
+  .day h4 { font: 13px var(--mono); letter-spacing: .12em; color: var(--yellow); margin: 0 0 8px; font-weight: 400;
+            display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .day h4 span { color: var(--mute); }
+  .day.past h4 { color: var(--mute); }
+  .slot { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start;
+          background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--cyan); padding: 10px 12px; margin-bottom: 6px; }
+  .slot.assignment { border-left-color: var(--yellow); }
+  .slot.urgent { border-left-color: var(--red); }
+  .slot.past { opacity: .55; }
+  .slot .tm { font: 12px/1.3 var(--mono); color: var(--mute); letter-spacing: .04em; padding-top: 3px; }
+  .slot .tt { font: 700 17px/1.2 var(--head); color: var(--text); text-decoration: none; }
+  a.tt:hover { color: var(--yellow); }
+  .slot .sm { font: 11px var(--mono); color: var(--mute); letter-spacing: .05em; margin-top: 3px; grid-column: 2; }
+  .slot .cd { font: 12px var(--mono); letter-spacing: .06em; color: var(--cyan); white-space: nowrap; padding-top: 3px; }
+  .slot.urgent .cd { color: var(--red); } .slot.assignment:not(.urgent) .cd { color: var(--yellow); }
+  .slot.done { border-left-color: #2f4f52; }
+  .slot.done .tt { color: var(--mute); text-decoration: line-through; text-decoration-color: #555; }
+  .slot.missing { border-left-color: var(--red); opacity: 1; }
+  .slot.missing .cd { color: var(--red) !important; }
+  .st { font: 10px var(--mono); letter-spacing: .08em; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; color: #0a0a0c; background: var(--cyan); }
+  .st.missing, .st.late { background: var(--red); color: #fff; } .st.graded { background: var(--yellow); }
+  .ann { display: block; text-decoration: none; padding: 7px 0; border-bottom: 1px solid #1f1f22; }
+  .ann b { display: block; font: 600 14px/1.3 var(--body); color: var(--text); }
+  .ann span { font: 11px var(--mono); color: var(--mute); letter-spacing: .05em; }
+  .ann:hover b { color: var(--yellow); }
+  .chg { font: 13px/1.4 var(--body); color: var(--dim); padding: 6px 0; border-bottom: 1px solid #1f1f22; }
+  .chg b { font: 11px var(--mono); letter-spacing: .08em; margin-right: 6px; font-weight: 400; padding: 1px 5px; color: #0a0a0c; background: var(--cyan); }
+  .chg b.moved { background: var(--yellow); }
+  .setup { border: 1px dashed #3a3a40; padding: 18px; font: 14px/1.6 var(--body); color: var(--dim); }
+  .setup code { font: 13px var(--mono); color: var(--yellow); background: #0a0a0c; padding: 2px 6px; }
+  .setup b { display: block; font: 700 24px var(--head); color: var(--yellow); letter-spacing: .05em; margin-bottom: 8px; }
+
+  /* ── Motion ── (every entrance uses fill-mode "both", so with animations off everything is simply visible) */
+  #boot { position: fixed; inset: 0; z-index: 100; background: #050506; color: #6f6f68; cursor: pointer; overflow: hidden;
+          font: 12px/1.6 var(--mono); padding: calc(env(safe-area-inset-top) + 22px) 18px 18px; }
+  #boot::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                 background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
+  #boot pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-width: 760px; font: inherit; }
+  #boot .hx { color: #34342f; } #boot .hi { color: var(--text); } #boot .y { color: var(--yellow); }
+  #boot .ok { color: var(--cyan); } #boot .wn { color: var(--yellow); } #boot .fl { color: var(--red); }
+  #boot .cur { display: inline-block; width: .6em; background: var(--yellow); animation: blink .7s steps(1) infinite; }
+  #boot .hint { position: absolute; right: 18px; bottom: calc(env(safe-area-inset-bottom) + 16px); letter-spacing: .12em; color: #45453f; }
+  #boot.quick { animation: bootquick .42s linear both; }
+  #boot.quick pre, #boot.quick .hint { display: none; }
+  #boot.quick::before { content: "CN-OS"; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+                        font: 700 46px var(--head); letter-spacing: .1em; color: var(--yellow); }
+  #boot.out { animation: bootout .36s linear both; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes bootout {
+    0% { clip-path: inset(0); } 30% { clip-path: inset(0 0 55% 0); transform: translateX(-8px); }
+    55% { clip-path: inset(48% 0 0 0); transform: translateX(6px); } 80% { clip-path: inset(30% 0 62% 0); opacity: .7; }
+    100% { clip-path: inset(50% 0 50% 0); opacity: 0; visibility: hidden; } }
+  @keyframes bootquick {
+    0%, 45% { opacity: 1; clip-path: inset(0); } 60% { clip-path: inset(38% 0 40% 0); transform: translateX(6px); }
+    80% { clip-path: inset(48% 0 46% 0); transform: translateX(-4px); } 100% { opacity: 0; clip-path: inset(50% 0 50% 0); visibility: hidden; } }
+
+  .view.enter { animation: glitchin .3s linear both; }
+  .view.enter .card { animation: rise .42s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 120ms); }
+  .view.enter .brief { animation: rise .42s cubic-bezier(.2, .8, .2, 1) .06s both; }
+  @keyframes glitchin {
+    0% { clip-path: inset(0 0 88% 0); transform: translateX(-6px); opacity: .6; }
+    30% { clip-path: inset(35% 0 38% 0); transform: translateX(5px); }
+    60% { clip-path: inset(8% 0 50% 0); transform: translateX(-2px); }
+    100% { clip-path: inset(-20px -20px -20px -20px); transform: none; opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+  .hub-title h1 { position: relative; }
+  .hub-title h1::before, .hub-title h1::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .hub-title h1::before { color: var(--cyan); }
+  .hub-title h1::after { color: var(--red); }
+  .view.enter .hub-title h1::before { animation: glitch-a .5s steps(4) .15s 2; }
+  .view.enter .hub-title h1::after { animation: glitch-b .5s steps(4) .15s 2; }
+  @keyframes glitch-a { 0%, 100% { opacity: .9; clip-path: inset(0 0 62% 0); transform: translate(-3px, -1px); }
+                        50% { opacity: .9; clip-path: inset(30% 0 40% 0); transform: translate(3px, 0); } }
+  @keyframes glitch-b { 0%, 100% { opacity: .9; clip-path: inset(58% 0 0 0); transform: translate(3px, 1px); }
+                        50% { opacity: .9; clip-path: inset(10% 0 70% 0); transform: translate(-2px, 0); } }
+
+  .hub-map .node { transition: transform .18s ease-out; transform-box: fill-box; transform-origin: center; }
+  .hub-map .node:hover { transform: translateY(-3px); }
+  .hub-map.anim .wire { stroke-dasharray: 1; animation: draw .7s ease-out both; animation-delay: var(--d, 0s); }
+  .hub-map.anim .node, .hub-map.anim .core { animation: flickon .55s linear both; animation-delay: var(--d, 0s); }
+  .hub-map .core .shell { animation: corepulse 2.6s ease-in-out infinite; }
+  .hub-map .pkt { fill: var(--yellow); }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes flickon { 0% { opacity: 0; } 18% { opacity: 1; } 28% { opacity: .15; } 42% { opacity: 1; } 52% { opacity: .45; } 64%, 100% { opacity: 1; } }
+  @keyframes corepulse { 50% { stroke: #7a7418; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    #boot { display: none; }
+  }
+
+  /* layout: phone = one column; desktop (≥900px) = header row + sticky side panel + card grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+  .grid .card { margin-bottom: 0; }
+  .jump { display: none; }
+  .jump a { display: flex; justify-content: space-between; font: 13px var(--mono); letter-spacing: .08em; color: var(--dim);
+            text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .jump a span { color: var(--cyan); white-space: nowrap; margin-left: 12px; }
+  #proj-jump a { font-size: 12px; letter-spacing: .03em; gap: 8px; }
+  #proj-jump a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .card > a:hover { color: var(--yellow); }
+  .actions a:hover, .actions button:not([disabled]):hover, .tabs button:hover { border-color: var(--cyan); }
+
+  @media (min-width: 900px) {
+    main { max-width: 1480px; padding: 28px 32px 48px; }
+    .hud { grid-template-columns: auto auto 1fr auto; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .nav { grid-column: 3; grid-row: 1; justify-self: center; margin: 0; padding: 0; border: 0; gap: 6px; }
+    .nav a { border: 1px solid transparent; border-bottom-width: 2px; }
+    .nav a.on { border-color: var(--line) var(--line) var(--yellow); }
+    .stat.money { grid-column: 4; grid-row: 1; }
+    .stat b { font-size: 34px; }
+    .stat.money b { font-size: 30px; }
+    #view-hub { grid-template-columns: 300px minmax(0, 1fr) 300px; gap: 28px; }
+    .hub-map { max-width: 820px; margin-top: 0; }
+    .hub-title h1 { font-size: 40px; }
+    .view { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start; }
+    .side { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; }
+    .tabs { flex-wrap: wrap; margin: 0 0 14px; padding: 0; overflow: visible; }
+    .jump { display: block; margin-top: 4px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+    .sec:first-child { margin-top: 0; }
+    /* an opened deep brief gets the full width and reads in two columns */
+    .grid .card:has(details[open] .deep) { grid-column: 1 / -1; }
+    .deep { columns: 2; column-gap: 36px; }
+    .deep h4 { break-after: avoid; }
+    .deep p, .deep ul, .deep dl { break-inside: avoid; }
+    .alert { max-width: 340px; }
+  }
+  @media (min-width: 900px) and (max-width: 1150px) {
+    .view { grid-template-columns: 290px minmax(0, 1fr); gap: 22px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .deep { columns: 1; }
+  }
+  footer button { font: inherit; background: none; border: 0; color: var(--cyan); letter-spacing: inherit; cursor: pointer; padding: 0; }
+  footer { font: 11px var(--mono); color: #55554f; text-align: center; margin-top: 24px; letter-spacing: .05em; }
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><pre id="boot-log"></pre><div class="hint">TAP TO SKIP</div></div>
+<script>
+  // full boot on the first open of the day, a quick flash after that, nothing with Reduce Motion on
+  (function () {
+    var b = document.getElementById("boot"), day = new Date().toDateString(), seen = null;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]boot=0/.test(location.search)) { b.remove(); return; }
+    try { seen = localStorage.getItem("bootDay"); localStorage.setItem("bootDay", day); } catch (e) {}
+    b.className = seen === day ? "quick" : "full";
+  })();
+</script>
+<main>
+  <header class="hud">
+    <div class="stat"><b id="s-streak">–</b><span>Day<br>streak</span></div>
+    <div class="stat cred"><b id="s-read">–</b><span>Papers<br>read</span></div>
+    <div class="stat money"><b id="s-spend">–</b><span>/ MO</span></div>
+    <nav class="nav" id="nav">
+      <a href="#/" data-r="hub">HOME</a><a href="#/news" data-r="news">NEWS</a><a href="#/research" data-r="research">RESEARCH</a><a href="#/projects" data-r="projects">PROJECTS</a><a href="#/schedule" data-r="schedule">SCHEDULE</a><a href="#/system" data-r="system">SYSTEM</a>
+    </nav>
+  </header>
+  <button class="alert" id="alert" hidden></button>
+  <div id="view-hub" class="view" hidden>
+    <aside class="hub-side hub-title">
+      <div class="top"><span>// CN-OS</span><span id="clock"></span></div>
+      <h1 data-text="CN Braindance">CN Braindance</h1>
+      <div class="stamp" id="hstamp">SYNCING…</div>
+      <div id="hub-left"></div>
+    </aside>
+    <section><svg class="hub-map" id="hub-map" role="navigation" aria-label="Home"></svg></section>
+    <aside class="hub-side" id="hub-right"></aside>
+  </div>
+  <div id="view-news" class="view">
+    <aside class="side">
+      <div class="stamp" id="stamp">LOADING…</div>
+      <section class="brief" id="brief" hidden><b>&gt; WHAT TO KNOW</b><ul id="brief-list"></ul></section>
+      <nav class="tabs" id="tabs"></nav>
+    </aside>
+    <section><div id="items" class="grid"></div></section>
+  </div>
+  <div id="view-projects" class="view" hidden>
+    <aside class="side">
+      <div class="stamp" id="proj-stamp">LOADING…</div>
+      <div class="verdict" id="proj-verdict"></div>
+      <div id="proj-side"></div>
+    </aside>
+    <section><div class="grid" id="proj-grid"></div></section>
+  </div>
+  <div id="view-schedule" class="view" hidden>
+    <aside class="side">
+      <div class="stamp" id="sch-stamp">LOADING…</div>
+      <div class="verdict" id="sch-verdict"></div>
+      <div id="sch-side"></div>
+    </aside>
+    <section id="sch-main"></section>
+  </div>
+  <div id="view-system" class="view" hidden>
+    <aside class="side">
+      <div class="stamp" id="sys-stamp">CONNECTING…</div>
+      <div class="verdict" id="sys-verdict"></div>
+      <div class="sysact">
+        <button data-job="news">RUN NEWS NOW</button>
+        <button data-job="research">RUN RESEARCH NOW</button>
+        <button data-job="projects">RUN PROJECTS NOW</button>
+        <button data-job="schedule">RUN SCHEDULE NOW</button>
+      </div>
+      <div id="sys-services"></div>
+    </aside>
+    <section><div class="grid" id="sys-panels"></div></section>
+  </div>
+  <div id="view-research" class="view" hidden>
+    <aside class="side">
+      <div class="stamp" id="rstamp">LOADING…</div>
+      <nav class="jump" id="jump"></nav>
+    </aside>
+    <section><div id="papers"></div><div id="library"></div></section>
+  </div>
+  <footer><div id="foot"></div><div id="testrow" hidden style="margin-top:8px"><button id="test">SEND TEST NOTIFICATION</button></div></footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ago = (iso) => { const h = Math.round((Date.now() - new Date(iso)) / 36e5); return h < 1 ? "NOW" : `${h}H`; };
+const up = (s) => esc(String(s).toUpperCase());
+let data, filter = "ALL";
+
+$("clock").textContent = new Date().toLocaleDateString([], { weekday: "short", day: "2-digit", month: "2-digit" }).toUpperCase();
+
+function card(i) {
+  const hot = i.importance >= 5;
+  const src = i.sources?.length > 1 ? `${up(i.source)} +${i.sources.length - 1}` : up(i.source);
+  const more = i.sources?.length > 1 ? `
+    <details><summary>${i.sources.length} SOURCES</summary>
+      ${i.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span>${up(s.name)}</span>${esc(s.title)}</a>`).join("")}
+    </details>` : "";
+  return `<article class="card${hot ? " hot" : ""}">
+    <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
+    <p>${esc(i.summary)}</p>
+    <div class="meta"><span>${src} · ${ago(i.published)} · ${up(i.category)}</span>
+      <span class="bars" aria-label="importance ${i.importance} of 5">${"▮".repeat(i.importance)}${"▯".repeat(5 - i.importance)}</span></div>
+    ${more}</article>`;
+}
+
+const stagger = (el) => [...el.querySelectorAll(".card")].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 14)));
+
+function render() {
+  const items = data.items.filter((i) => filter === "ALL" || i.category.toUpperCase() === filter);
+  $("items").innerHTML = items.length ? items.map(card).join("") : `<p class="empty">// NO SIGNALS</p>`;
+  stagger($("items"));
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.f === filter));
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+// Push alerts. iOS only allows this from the home-screen app, and only after a tap.
+const b64 = (s) => Uint8Array.from(atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+async function setupAlerts() {
+  const btn = $("alert");
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+    if (navigator.standalone === false || !window.matchMedia("(display-mode: standalone)").matches) {
+      btn.textContent = "OPEN FROM HOME SCREEN ICON TO ENABLE 5 AM ALERTS"; btn.className = "alert done"; btn.hidden = false;
+    }
+    return;
+  }
+  const reg = await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.getSubscription();
+  if (sub && Notification.permission === "granted") {
+    fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub) });
+    $("testrow").hidden = false;
+    return;
+  }
+  if (Notification.permission === "denied") {
+    btn.textContent = "ALERTS BLOCKED — ENABLE IN SETTINGS › NOTIFICATIONS › CN BRIEF"; btn.className = "alert done"; btn.hidden = false;
+    return;
+  }
+  btn.textContent = "ENABLE 5 AM ALERTS"; btn.hidden = false;
+  btn.onclick = async () => {
+    btn.textContent = "CONNECTING…";
+    try {
+      if (await Notification.requestPermission() !== "granted") throw new Error("permission not granted");
+      const { key } = await (await fetch("/api/vapid-public-key")).json();
+      const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(key) });
+      const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s) });
+      if (!r.ok) throw new Error("server " + r.status);
+      btn.textContent = "ALERTS ON — DAILY AT 05:00"; btn.className = "alert done"; btn.onclick = null;
+      $("testrow").hidden = false;
+    } catch (e) {
+      btn.textContent = "COULDN'T ENABLE (" + e.message.toUpperCase() + ") — TAP TO RETRY";
+    }
+  };
+}
+setupAlerts().catch(() => {});
+$("test").onclick = async () => {
+  $("test").textContent = "SENDING…";
+  const r = await (await fetch("/api/test", { method: "POST" })).json().catch(() => ({ sent: 0 }));
+  $("test").textContent = r.sent ? `SENT TO ${r.sent} DEVICE(S)` : "NOTHING SENT — TRY RE-ENABLING";
+};
+
+// ── Router: #/ (hub), #/news, #/research, #/projects, #/system ──
+const ROUTES = ["hub", "news", "research", "projects", "schedule", "system"];
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let bootDone = Promise.resolve(), enterTimer = 0, animateHub = false;
+function enter(el) {
+  if (REDUCED) return;
+  el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter");
+  clearTimeout(enterTimer); enterTimer = setTimeout(() => el.classList.remove("enter"), 1600);
+}
+function route() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const v = ROUTES.includes(h) ? h : "hub";
+  for (const r of ROUTES) $("view-" + r).hidden = r !== v;
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.r === v));
+  if (v === "research" && !research) loadResearch();
+  if (v === "hub") { animateHub = true; loadHub(); }
+  if (v === "system") loadSystem(); else clearTimeout(sysTimer);
+  if (v === "projects" && !projects) loadProjects();
+  if (v === "schedule") loadSchedule();
+  scrollTo(0, 0);
+  bootDone.then(() => enter($("view-" + v)));
+}
+addEventListener("hashchange", route);
+
+// ── Projects ──
+let projects = null;
+const daysAgo = (iso) => Math.floor((Date.now() - new Date(iso)) / 864e5);
+const agoTxt = (n) => n === 0 ? "TODAY" : n === 1 ? "YESTERDAY" : n < 60 ? `${n}D AGO` : `${Math.round(n / 30)}MO AGO`;
+
+function repoCard(r) {
+  const age = daysAgo(r.pushed_at);
+  const heat = age <= 7 ? "active" : age <= 45 ? "recent" : "dormant";
+  const langs = Object.entries(r.languages).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${v}%`).join(" · ");
+  return `<article class="card repo ${heat}" id="repo-${esc(r.name)}">
+    <div class="sub"><span class="chip">${up(r.language || "—")}</span>PUSHED ${agoTxt(age)}${r.stars ? ` · ★${r.stars}` : ""}${r.open_issues ? ` · ${r.open_issues} ISSUES` : ""}</div>
+    <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+    <p>${esc(r.summary)}</p>
+    ${r.status ? `<div class="lbl2">STATUS</div><p class="status">${esc(r.status)}</p>` : ""}
+    ${r.next_step ? `<div class="lbl2">NEXT STEP</div><p class="next">${esc(r.next_step)}</p>` : ""}
+    ${r.papers.length ? `<div class="lbl2">RELATED PAPERS</div><div class="plist">${r.papers.map((p) =>
+        `<a href="${esc(p.url)}" target="_blank" rel="noopener"><span>${esc(p.id)}</span>${esc(p.title)}</a>`).join("")}</div>` : ""}
+    <div class="langs">${esc(langs.toUpperCase())}</div>
+    ${r.commits.length ? `<details><summary>RECENT COMMITS · ${r.commits.length}</summary>${r.commits.map((c) =>
+        `<a class="commit" href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.date.slice(5, 10))}</b>${esc(c.msg)}</a>`).join("")}</details>` : ""}
+    <div class="actions"><a href="${esc(r.url)}" target="_blank" rel="noopener">GITHUB ↗</a>${r.homepage ? `<a class="go" href="${esc(r.homepage)}" target="_blank" rel="noopener">LIVE ↗</a>` : ""}</div>
+  </article>`;
+}
+
+async function loadProjects() {
+  try {
+    projects = await (await fetch("projects.json", { cache: "no-store" })).json();
+  } catch {
+    $("proj-stamp").textContent = "NO SIGNAL — PROJECTS NOT BUILT YET"; $("proj-stamp").classList.add("stale");
+    return;
+  }
+  const repos = projects.repos.slice().sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
+  const active = repos.filter((r) => daysAgo(r.pushed_at) <= 7).length;
+  $("proj-stamp").textContent = `${repos.length} REPOS · GITHUB/${projects.user.toUpperCase()} · UPDATED ${new Date(projects.generated_at).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }).toUpperCase()}`;
+  $("proj-verdict").className = "verdict" + (active ? "" : " wn");
+  $("proj-verdict").textContent = active ? `${active} ACTIVE THIS WEEK` : "NO PUSHES THIS WEEK";
+  const byLang = {};
+  repos.forEach((r) => { byLang[r.language || "Other"] = (byLang[r.language || "Other"] || 0) + 1; });
+  $("proj-side").innerHTML = `<div class="sec">&gt; LANGUAGES</div>`
+    + Object.entries(byLang).sort((a, b) => b[1] - a[1]).map(([k, n]) => kv(esc(k.toUpperCase()), n)).join("")
+    + `<nav class="jump" id="proj-jump">${repos.map((r) => `<a href="#repo-${esc(r.name)}"><em style="font-style:normal;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}</em><span>${agoTxt(daysAgo(r.pushed_at))}</span></a>`).join("")}</nav>`;
+  $("proj-jump").onclick = (e) => {
+    const a = e.target.closest("a"); if (!a) return;
+    e.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("proj-grid").innerHTML = repos.map(repoCard).join("");
+  stagger($("proj-grid"));
+}
+
+// ── Schedule ──
+const dayKey = (d) => d.toLocaleDateString("en-CA");
+const tm = (d) => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).toUpperCase();
+function countdown(ms) {
+  if (ms < 0) return "PAST";
+  const h = ms / 36e5;
+  return h < 1 ? `IN ${Math.max(1, Math.round(ms / 6e4))}M` : h < 48 ? `IN ${Math.round(h)}H` : `IN ${Math.round(h / 24)}D`;
+}
+function dayLabel(d) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((new Date(d).setHours(0, 0, 0, 0) - today) / 864e5);
+  const name = d.toLocaleDateString([], { weekday: "short", month: "2-digit", day: "2-digit" }).toUpperCase();
+  return diff === 0 ? ["TODAY", name] : diff === 1 ? ["TOMORROW", name] : diff === -1 ? ["YESTERDAY", name] : [name, ""];
+}
+
+async function loadSchedule() {
+  let d;
+  try {
+    const r = await fetch("schedule.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("none");
+    d = await r.json();
+  } catch {
+    $("sch-stamp").textContent = "NO CALENDARS CONNECTED";
+    $("sch-verdict").className = "verdict wn"; $("sch-verdict").textContent = "MODULE LOCKED";
+    $("sch-side").innerHTML = "";
+    $("sch-main").innerHTML = `<div class="setup"><b>CONNECT CANVAS</b>
+      In Canvas, open <em>Calendar</em> and copy the <em>Calendar Feed</em> link (bottom right). Then on the laptop run:<br><br>
+      <code>cd ~/claude\ projects/ai-news &amp;&amp; .venv/bin/python setup_calendars.py</code><br><br>
+      and paste it when asked. It's hidden as you type and stays on the laptop.</div>`;
+    return;
+  }
+  const now = Date.now();
+  const items = d.items.map((i) => ({ ...i, s: new Date(i.start), e: new Date(i.end) }));
+  const upcoming = items.filter((i) => (i.kind === "event" ? i.e : i.s) >= now);
+  const isDone = (i) => i.submitted || i.excused;
+  const due = upcoming.filter((i) => i.kind === "assignment" && !isDone(i));
+  const missing = items.filter((i) => i.missing && !isDone(i)).length;
+  const dueWeek = due.filter((i) => i.s - now <= 7 * 864e5).length;
+  const dueSoon = due.filter((i) => i.s - now <= 864e5).length;
+  const feeds = Object.entries(d.sources);
+  const bad = feeds.filter(([, f]) => !f.ok).map(([k]) => k.toUpperCase());
+  $("sch-stamp").textContent = `${feeds.map(([k]) => k.toUpperCase()).join(" + ") || "NO FEEDS"} · SYNCED ${tm(new Date(d.generated_at))}`;
+  $("sch-verdict").className = "verdict" + (bad.length || missing ? " bad" : dueSoon ? " wn" : "");
+  $("sch-verdict").textContent = bad.length ? `${bad.join(" + ")} FEED FAILING` : missing ? `${missing} MISSING`
+    : dueSoon ? `${dueSoon} DUE WITHIN 24H` : `${dueWeek} DUE THIS WEEK`;
+  const ann = d.announcements || [];
+  $("sch-side").innerHTML = (ann.length ? `<div class="sec">&gt; ANNOUNCEMENTS · 7 DAYS</div>` + ann.slice(0, 6).map((a) =>
+      `<a class="ann" href="${esc(a.url)}" target="_blank" rel="noopener"><b>${esc(a.title)}</b><span>${esc([a.course, a.author, a.posted_at && agoTxt(daysAgo(a.posted_at))].filter(Boolean).join(" · ").toUpperCase())}</span></a>`).join("") : "")
+    + (d.changes.length ? `<div class="sec">&gt; CHANGES · 7 DAYS</div>` + d.changes.map((c) =>
+      `<div class="chg"><b class="${c.type}">${c.type.toUpperCase()}</b>${esc(c.course ? c.course + " · " : "")}${esc(c.title)}
+        ${c.type === "moved" ? ` → ${esc(new Date(c.due).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }))}` : ""}</div>`).join("") : "")
+    + `<div class="sec">&gt; REMINDERS</div>${kv("ASSIGNMENTS", "PUSH 24H BEFORE")}${d.sources.timetable ? kv("CLASSES", "PUSH 30 MIN BEFORE") : ""}${kv("QUIET HOURS", "11 PM – 7 AM")}${kv("PROCESSING", "LAPTOP ONLY", "ok")}`;
+
+  const days = new Map();
+  for (const i of items) {
+    const k = dayKey(i.s);
+    if (!days.has(k)) days.set(k, []);
+    days.get(k).push(i);
+  }
+  const todayKey = dayKey(new Date());
+  $("sch-main").innerHTML = [...days.entries()].map(([k, list]) => {
+    const [label, sub2] = dayLabel(list[0].s);
+    const past = k < todayKey;
+    return `<div class="day${past ? " past" : ""}"><h4>${label}<span>${sub2}</span></h4>${list.map((i) => {
+      const isA = i.kind === "assignment", left = (isA ? i.s : i.e) - now, done = isDone(i);
+      const cls = `slot ${i.kind}${done ? " done" : i.missing ? " missing" : left < 0 ? " past" : isA && left <= 864e5 ? " urgent" : ""}`;
+      const tags = [i.graded && ["graded", "GRADED"], i.submitted && !i.graded && ["", "✓ SUBMITTED"], i.excused && ["", "EXCUSED"],
+                    i.missing && !done && ["missing", "MISSING"], i.late && ["late", "LATE"]].filter(Boolean)
+                   .map(([c, t]) => `<span class="st ${c}">${t}</span>`).join("");
+      const when = isA ? (i.all_day ? "END OF DAY" : "DUE " + tm(i.s)) : i.all_day ? "ALL DAY" : `${tm(i.s)}<br>${tm(i.e)}`;
+      const title = i.url ? `<a class="tt" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : `<span class="tt">${esc(i.title)}</span>`;
+      const kindTag = i.type && !["assignment", "calendar_event"].includes(i.type) ? i.type.replace("_topic", "") : null;
+      const meta = [i.course, kindTag, i.points ? `${i.points} PTS` : null, i.location].filter(Boolean).map((x) => esc(String(x).toUpperCase())).join(" · ");
+      const cd = done ? "DONE" : isA || left > 0 ? countdown(left) : "";
+      return `<div class="${cls}"><div class="tm">${when}</div><div>${title}${tags}<div class="sm">${meta}</div></div><div class="cd">${cd}</div></div>`;
+    }).join("")}</div>`;
+  }).join("") || `<p class="empty">// NOTHING SCHEDULED IN THE NEXT 14 DAYS</p>`;
+}
+
+// ── System ──
+let sysTimer = 0;
+const seg = (pct, cls = "") => `<div class="seg ${cls}">${Array.from({ length: 20 }, (_, i) => `<i${i < Math.round(pct / 5) ? ' class="on"' : ""}></i>`).join("")}</div>`;
+const kv = (k, v, cls = "") => `<div class="kv"><span>${k}</span><b${cls ? ` class="${cls}"` : ""}>${v}</b></div>`;
+const clock = (unix) => unix ? new Date(unix * 1000).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).toUpperCase() : "–";
+const usd = (x, d = 4) => x == null ? "–" : "$" + (+x).toFixed(d);
+
+function spark(hist) {
+  const pts = hist.filter((h) => h.temp != null);
+  if (pts.length < 2) return `<div class="axis"><span>COLLECTING SAMPLES · 1 PER 5 MIN</span></div>`;
+  const t0 = pts[0].t, t1 = pts.at(-1).t, lo = 30, hi = 100;
+  const X = (t) => ((t - t0) / Math.max(1, t1 - t0)) * 100, Y = (v) => 60 - ((Math.min(hi, v) - lo) / (hi - lo)) * 60;
+  const line = pts.map((p) => `${X(p.t).toFixed(1)},${Y(p.temp).toFixed(1)}`).join(" ");
+  const max = Math.max(...pts.map((p) => p.temp)), avg = Math.round(pts.reduce((a, p) => a + p.temp, 0) / pts.length);
+  return `<svg class="spark" viewBox="0 0 100 60" preserveAspectRatio="none">
+      <line class="hot" x1="0" x2="100" y1="${Y(90)}" y2="${Y(90)}"/>
+      <polygon class="ar" points="0,60 ${line} 100,60"/><polyline class="ln" points="${line}"/></svg>
+    <div class="axis"><span>${clock(t0)}</span><span>AVG ${avg}° · MAX ${max}° · 90° LIMIT</span><span>NOW</span></div>`;
+}
+
+function renderSystem(d) {
+  const bat = d.battery, sv = d.services, sp = d.spend;
+  const failed = d.jobs.filter((j) => j.runs[0]?.status === "fail");
+  const down = Object.entries({ WEB: sv.web, OLLAMA: sv.ollama, TAILSCALE: sv.tailscale }).filter(([, up]) => !up).map(([k]) => k);
+  const hot = d.temp_c >= 90;
+  const unplugged = bat && !bat.on_ac;
+  const verdict = unplugged ? ["bad", "ON BATTERY — PLUG IN"] : down.length ? ["bad", `${down.join(" + ")} DOWN`] : failed.length ? ["bad", `${failed.map((j) => j.label.toUpperCase()).join(" + ")} FAILED`]
+    : hot ? ["wn", "RUNNING HOT"] : ["", "ALL SYSTEMS NOMINAL"];
+  $("sys-verdict").className = "verdict " + verdict[0];
+  $("sys-verdict").textContent = verdict[1];
+  $("sys-stamp").textContent = `${d.host.model.toUpperCase()} · ${d.host.cpu.toUpperCase()} · UP ${d.uptime_h}H`;
+  document.querySelectorAll(".sysact button").forEach((b) => {
+    const j = d.jobs.find((x) => x.id === b.dataset.job);
+    b.disabled = j?.running;
+    b.textContent = j?.running ? `${j.label.toUpperCase()} RUNNING…` : `RUN ${b.dataset.job.toUpperCase()} NOW`;
+  });
+  const on = (x) => x ? ["ONLINE", "ok"] : ["DOWN", "bad"];
+  $("sys-services").innerHTML = `<div class="sec">&gt; SERVICES</div>`
+    + kv("WEB + PUSH", ...on(sv.web)) + kv("OLLAMA", ...on(sv.ollama)) + kv("TAILSCALE", ...on(sv.tailscale))
+    + kv("MODELS", esc(sv.models_installed.join(", ") || "–"))
+    + kv("IN MEMORY", esc(sv.models_loaded.join(", ") || "NONE (IDLE)"));
+
+  const memPct = (100 * d.memory.used_gb) / d.memory.total_gb, diskPct = 100 - (100 * d.disk.free_gb) / d.disk.total_gb;
+  const credPct = sp.limit ? (100 * sp.remaining) / sp.limit : 0;
+  const status = (r) => !r ? ["none", "NO RUNS YET"] : r.status === "fail" ? ["fail", "FAILED"] : r.status === "warn" ? ["warn", "WARN"] : ["", "OK"];
+  const jobs = d.jobs.map((j) => {
+    const last = j.runs[0], [cls, txt] = j.running ? ["run", "RUNNING"] : status(last);
+    const dur = last ? `${Math.max(1, last.end - last.start)}S` : "";
+    return `<div class="job">
+      <div><div class="nm">${esc(j.label.toUpperCase())}</div>
+        <div class="when">LAST ${last ? clock(last.start) + " · " + dur : "–"} · NEXT ${clock(j.next)}</div></div>
+      <span class="tag ${cls}">${txt}</span>
+      ${last?.summary ? `<div class="sum">${esc(last.summary)}</div>` : ""}
+      ${last?.error ? `<div class="err">${esc(last.error)}</div>` : ""}
+      <div class="dots">${j.runs.slice().reverse().map((r) => `<i class="${r.status === "ok" ? "" : r.status}" title="${clock(r.start)} ${r.status}"></i>`).join("")}
+        <span>&nbsp;${j.runs.length ? "LAST " + j.runs.length + " RUNS" : ""}</span></div>
+      ${j.log.length ? `<details><summary>LOG · LAST ${j.log.length} LINES</summary><pre>${esc(j.log.join("\n"))}</pre></details>` : ""}
+    </div>`;
+  }).join("");
+
+  $("sys-panels").innerHTML = `
+    <article class="card panel"><h3>&gt; THERMALS</h3>
+      <div class="big" style="color:${hot ? "var(--red)" : d.temp_c >= 80 ? "var(--yellow)" : "var(--text)"}">${d.temp_c ?? "–"}°<small>C · CPU PACKAGE</small></div>
+      ${spark(d.history)}
+      ${kv("LOAD 1 / 5 / 15 MIN", d.load.join(" / "))}
+    </article>
+    <article class="card panel"><h3>&gt; AI SPEND</h3>
+      <div class="big">${usd(sp.month, 3)}<small>THIS MONTH</small></div>
+      ${seg(credPct, credPct < 20 ? "bad" : credPct < 50 ? "wn" : "")}
+      ${kv("CREDITS LEFT", `${usd(sp.remaining, 2)} OF ${usd(sp.limit, 0)}`)}
+      ${kv("TODAY · THIS WEEK", `${usd(sp.day, 3)} · ${usd(sp.week, 3)}`)}
+      ${sp.recent.map((c) => kv(`${esc(String(c.tag).toUpperCase())} · ${clock(c.t)}`, usd(c.cost))).join("")}
+    </article>
+    <article class="card panel"><h3>&gt; RESOURCES</h3>
+      ${kv("MEMORY", `${d.memory.used_gb} / ${d.memory.total_gb} GB`)}${seg(memPct, memPct > 85 ? "bad" : memPct > 70 ? "wn" : "")}
+      ${kv("DISK", `${d.disk.free_gb} GB FREE OF ${d.disk.total_gb}`)}${seg(diskPct, diskPct > 90 ? "bad" : "")}
+      ${kv("UPTIME", `${d.uptime_h} H`)}
+      ${kv("OS", esc(d.host.os.toUpperCase()))}
+    </article>
+    ${bat ? `<article class="card panel"><h3>&gt; POWER</h3>
+      <div class="big">${bat.percent}%<small>${esc(bat.status.toUpperCase())}${bat.on_ac ? " · AC" : " · ON BATTERY"}</small></div>
+      ${seg(bat.percent, bat.on_ac ? "" : "wn")}
+      ${kv("BATTERY HEALTH", `${bat.health_pct}% OF ORIGINAL · ${bat.cycles} CYCLES`, bat.health_pct < 50 ? "wn" : "")}
+      ${kv("POWER SOURCE", bat.on_ac ? "AC ADAPTER" : "BATTERY — PLUG IN (~1H LEFT)", bat.on_ac ? "ok" : "bad")}
+    </article>` : ""}
+    <article class="card panel wide"><h3>&gt; SCHEDULED JOBS</h3>${jobs}</article>`;
+  stagger($("sys-panels"));
+  return d.jobs.some((j) => j.running);
+}
+
+async function loadSystem() {
+  clearTimeout(sysTimer);
+  if ($("view-system").hidden) return;
+  let busy = false;
+  try {
+    busy = renderSystem(await (await fetch("/api/system", { cache: "no-store" })).json());
+  } catch {
+    $("sys-verdict").className = "verdict bad"; $("sys-verdict").textContent = "LAPTOP UNREACHABLE";
+  }
+  sysTimer = setTimeout(loadSystem, busy ? 3000 : 20000); // poll faster while a job is running
+}
+document.querySelector(".sysact").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-job]");
+  if (!b || b.disabled) return;
+  b.disabled = true; b.textContent = "STARTING…";
+  await fetch("/api/jobs/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ job: b.dataset.job }) }).catch(() => {});
+  setTimeout(loadSystem, 800);
+});
+
+// ── Hub ──
+let hubData = null;
+const money = (x) => x == null ? "–" : x < 1 ? "$" + x.toFixed(2) : "$" + x.toFixed(2);
+const hhmm = (iso) => iso ? new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }) : "--:--";
+// two arrangements of the same map: wide (desktop, like the game's attribute screen) and tall (phone)
+const LAYOUTS = {
+  wide: { w: 1000, h: 720, nw: 270, nh: 150, core: [500, 385, 95],
+          at: { research: [500, 105], news: [215, 245], projects: [785, 245], schedule: [215, 555], system: [785, 555] } },
+  tall: { w: 420, h: 630, nw: 190, nh: 140, core: [210, 385, 78],
+          at: { research: [210, 85], news: [102, 245], projects: [318, 245], schedule: [102, 540], system: [318, 540] } },
+};
+function hexPath(cx, cy, w, h) {
+  const x = cx - w / 2, y = cy - h / 2, k = h * 0.5;
+  return `M${x + k * .55},${y} H${x + w - k * .55} L${x + w},${cy} L${x + w - k * .55},${y + h} H${x + k * .55} L${x},${cy} Z`;
+}
+function drawHub() {
+  const d = hubData; if (!d) return;
+  const L = matchMedia("(min-width: 900px)").matches ? LAYOUTS.wide : LAYOUTS.tall;
+  const [cx, cy, cr] = L.core;
+  const nodes = [
+    { id: "research", label: "RESEARCH", val: d.research.count, unit: "PAPERS TODAY", href: "#/research", warn: !d.research.ok },
+    { id: "news", label: "NEWS", val: d.news.count, unit: "STORIES / 24H", href: "#/news", warn: !d.news.ok },
+    { id: "projects", label: "PROJECTS", val: d.projects.count, href: "#/projects",
+      unit: d.projects.active_week == null ? "REPOS TRACKED" : `REPOS · ${d.projects.active_week} ACTIVE` },
+    d.schedule
+      ? { id: "schedule", label: "SCHEDULE", val: d.schedule.due_week, href: "#/schedule", warn: !d.schedule.ok || d.schedule.due_today > 0,
+          unit: d.schedule.due_today ? `DUE THIS WK · ${d.schedule.due_today} TODAY` : "DUE THIS WEEK" }
+      : { id: "schedule", label: "SCHEDULE", val: "LOCKED", unit: "CANVAS + CALENDAR", locked: true },
+    { id: "system", label: "SYSTEM", val: d.system.temp_c == null ? "–" : d.system.temp_c + "°", unit: "CPU TEMP · " + (d.system.hot ? "HOT" : "NOMINAL"), href: "#/system", warn: d.system.hot },
+  ];
+  // right-angle "circuit" wires from the core to each node
+  const wires = nodes.map((n, i) => {
+    const [x, y] = L.at[n.id];
+    const mid = y < cy ? Math.min(y + L.nh / 2 + 20, cy - cr) : Math.max(y - L.nh / 2 - 20, cy + cr);
+    const d2 = x === cx ? `M${cx},${cy} V${y}` : `M${cx},${cy} V${mid} H${x} V${y}`;
+    const pkt = n.locked || REDUCED ? "" : `<circle class="pkt" r="3" opacity="0">
+        <animateMotion dur="2.8s" begin="${1.6 + i * 0.55}s" repeatCount="indefinite" path="${d2}"/>
+        <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.1;.85;1" dur="2.8s" begin="${1.6 + i * 0.55}s" repeatCount="indefinite"/>
+      </circle>`;
+    return `<path class="wire${n.locked ? "" : " live"}" pathLength="1" style="--d:${0.15 + i * 0.1}s" d="${d2}"/>${pkt}`;
+  }).join("");
+  const node = (n, i) => {
+    const [x, y] = L.at[n.id], w = L.nw, h = L.nh;
+    const inner = `
+      <path class="shell" d="${hexPath(x, y, w, h)}"/>
+      <rect class="tab" x="${x - 34}" y="${y - h / 2 - 5}" width="68" height="9"/>
+      <rect class="tab" x="${x - 34}" y="${y + h / 2 - 4}" width="68" height="9"/>
+      <text class="code" x="${x}" y="${y - h / 2 + 16}">N0DE_0${i + 1} // ${n.id.toUpperCase().slice(0, 3)}</text>
+      <text class="lbl" x="${x}" y="${y - 14}">${n.label}</text>
+      <text class="val" x="${x}" y="${y + (n.locked ? 22 : 28)}">${esc(n.val)}</text>
+      <text class="unit" x="${x}" y="${y + h / 2 - 16}">${esc(n.unit)}</text>`;
+    const cls = `node${n.locked ? " locked" : ""}${n.warn ? " warn" : ""}`;
+    const delay = `style="--d:${0.45 + i * 0.12}s"`;
+    return n.locked
+      ? `<g class="${cls}" ${delay} aria-label="${n.label}: locked">${inner}</g>`
+      : `<a href="${n.href}" class="${cls}" ${delay} aria-label="${n.label}: ${esc(n.val)} ${esc(n.unit)}">${inner}</a>`;
+  };
+  const ok = d.sync === "ok";
+  const core = `<g class="core">
+      <path class="shell" d="M${cx},${cy - cr} L${cx + cr},${cy} L${cx},${cy + cr} L${cx - cr},${cy} Z"/>
+      <text class="big" x="${cx}" y="${cy + 2}">${hhmm(d.last_sync)}</text>
+      <text class="ok${ok ? "" : " bad"}" x="${cx}" y="${cy + 24}">${ok ? "SYNC OK" : d.sync === "partial" ? "PARTIAL" : "SYNC FAIL"}</text>
+    </g>`;
+  const svg = $("hub-map");
+  svg.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`);
+  svg.innerHTML = wires + core + nodes.map(node).join("");
+  if (animateHub && !REDUCED) {
+    animateHub = false;
+    svg.classList.remove("anim");
+    bootDone.then(() => {
+      void svg.getBoundingClientRect(); svg.classList.add("anim");
+      setTimeout(() => svg.classList.remove("anim"), 2600); // settle to the static state even if animations stall
+      svg.querySelectorAll(".node .val").forEach((t, i) => countUp(t, 450 + i * 120));
+    });
+  }
+}
+// numbers roll up from 0 (keeps any suffix like "°"); non-numbers like LOCKED are left alone
+function countUp(el, delay) {
+  const m = /^(\d+)(.*)$/.exec(el.textContent); if (!m) return;
+  const end = +m[1], suffix = m[2], t0 = performance.now() + delay, dur = 650;
+  let done = false;
+  el.textContent = "0" + suffix;
+  const tick = () => {
+    if (done) return;
+    const k = Math.min(1, Math.max(0, (performance.now() - t0) / dur));
+    el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suffix;
+    if (k < 1) requestAnimationFrame(tick); else done = true;
+  };
+  requestAnimationFrame(tick);
+  // rAF can be paused (background tab, app resumed from a notification): always land on the real number
+  setTimeout(() => { done = true; el.textContent = end + suffix; }, delay + dur + 150);
+}
+function renderHub() {
+  const d = hubData;
+  $("s-streak").textContent = d.streak;
+  $("s-read").textContent = d.papers_read;
+  $("s-spend").textContent = money(d.spend_month);
+  const ok = d.sync === "ok";
+  $("hstamp").textContent = ok ? `LAST SYNC ${hhmm(d.last_sync)} · ALL MODULES NOMINAL` : "MORNING SYNC INCOMPLETE — SEE SYSTEM";
+  $("hstamp").classList.toggle("stale", !ok);
+  $("hub-left").innerHTML = d.news.top ? `<h3>&gt; TOP SIGNAL</h3><p>${esc(d.news.top)}</p>` : "";
+  const row = (k, v, bad) => `<div class="row"><span>${k}</span><b${bad ? ' class="bad"' : ""}>${esc(v)}</b></div>`;
+  $("hub-right").innerHTML = `<h3>&gt; STATUS</h3>`
+    + row("NEWS", d.news.ok ? `OK · ${hhmm(d.news.generated_at)}` : "STALE", !d.news.ok)
+    + row("RESEARCH", d.research.ok ? `OK · ${hhmm(d.research.generated_at)}` : "STALE", !d.research.ok)
+    + row("CPU", d.system.temp_c == null ? "–" : `${d.system.temp_c}°C · LOAD ${d.system.load}`, d.system.hot)
+    + row("DISK FREE", `${d.system.disk_free_gb} GB`)
+    + row("UPTIME", `${d.system.uptime_h} H`)
+    + row("AI SPEND", `${money(d.spend_month)} THIS MONTH`);
+  drawHub();
+}
+let hubLoading = null;
+function loadHub() {
+  if (hubLoading) return hubLoading;
+  hubLoading = fetch("/api/visit", { method: "POST" }).then((r) => r.json())
+    .then((d) => { hubData = d; renderHub(); })
+    .catch(() => { $("hstamp").textContent = "NO SIGNAL — LAPTOP UNREACHABLE"; $("hstamp").classList.add("stale"); })
+    .finally(() => { hubLoading = null; });
+  return hubLoading;
+}
+matchMedia("(min-width: 900px)").addEventListener("change", drawHub);
+$("jump").onclick = (e) => {
+  const a = e.target.closest("a"); if (!a) return;
+  e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+// ── Research tab ──
+let research = null, saved = {};
+const ymd = (iso) => new Date(iso).toLocaleDateString([], { month: "short", day: "numeric" }).toUpperCase();
+
+function deepBrief(b) {
+  if (!b) return "";
+  const list = (xs) => `<ul>${(xs || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  return `<div class="deep">
+    <h4>TL;DR</h4><p>${esc(b.tldr)}</p>
+    <h4>KEY IDEAS</h4>${list(b.key_ideas)}
+    <h4>HOW IT WORKS</h4><p>${esc(b.method)}</p>
+    <h4>RESULTS</h4><p>${esc(b.results)}</p>
+    <h4>LIMITATIONS</h4><p>${esc(b.limitations)}</p>
+    <h4>TRY IT IN YOUR PROJECTS</h4><p class="try">${esc(b.try_it)}</p>
+    <h4>READ FIRST</h4><p>${esc(b.read_first)}</p>
+    ${b.glossary?.length ? `<h4>GLOSSARY</h4><dl>${b.glossary.map((g) => `<dt>${esc(g.term)}</dt><dd>${esc(g.meaning)}</dd>`).join("")}</dl>` : ""}
+  </div>`;
+}
+
+function paperActions(id, title, abs) {
+  const st = saved[id];
+  const absLink = abs ? `<a href="${esc(abs)}" target="_blank" rel="noopener">ABSTRACT ↗</a>` : "";
+  if (st?.status === "done") {
+    return `<div class="actions">${absLink}<a class="go" href="/papers/${esc(id)}.pdf" target="_blank" rel="noopener">OPEN PDF ↗</a></div>
+      <details><summary>DEEP BRIEF · ${st.pages || "?"} PAGES</summary>${deepBrief(st.brief)}</details>`;
+  }
+  const busy = st && ["downloading", "reading"].includes(st.status);
+  const label = busy ? (st.status === "reading" ? "READING PAPER…" : "DOWNLOADING…")
+    : st?.status === "error" ? "FAILED — RETRY" : "SAVE PDF + DEEP BRIEF";
+  return `<div class="actions">${absLink}<button class="go" data-save="${esc(id)}" data-title="${esc(title)}"${busy ? " disabled" : ""}>${label}</button></div>`;
+}
+
+function paperCard(p) {
+  return `<article class="card" id="p-${esc(p.id)}">
+    <div class="sub"><span class="chip">${up(p.topic)}</span>${up(p.level)}${p.upvotes ? ` · ▲${p.upvotes}` : ""}</div>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+    <p class="why">${esc(p.why)}</p>
+    <p>${esc(p.brief)}</p>
+    <div class="meta"><span>${esc(p.authors.join(", ").toUpperCase())} · ${ymd(p.published)}</span></div>
+    <div data-act="${esc(p.id)}">${paperActions(p.id, p.title, p.url)}</div>
+  </article>`;
+}
+
+function renderResearch() {
+  const d = research;
+  const sec = (key, t, xs) => xs.length ? `<div class="sec" id="sec-${key}">&gt; ${t}</div><div class="grid">${xs.map(paperCard).join("")}</div>` : "";
+  const mine = d.papers.filter((p) => p.section === "for_you"), hot = d.papers.filter((p) => p.section === "trending");
+  $("papers").innerHTML = sec("you", "PICKED FOR YOUR PROJECTS", mine) + sec("trending", "TRENDING IN AI", hot);
+  stagger($("papers"));
+  const today = new Set(d.papers.map((p) => p.id));
+  const lib = Object.values(saved).filter((s) => s.status === "done" && !today.has(s.id))
+    .sort((a, b) => String(b.saved).localeCompare(String(a.saved)));
+  $("jump").innerHTML = [["you", "FOR YOUR PROJECTS", mine.length], ["trending", "TRENDING", hot.length], ["library", "YOUR LIBRARY", lib.length]]
+    .filter(([, , n]) => n).map(([k, t, n]) => `<a href="#sec-${k}">${t}<span>${n}</span></a>`).join("");
+  $("library").innerHTML = lib.length ? `<div class="sec" id="sec-library">&gt; YOUR LIBRARY</div><div class="grid">` + lib.map((s) => `
+    <article class="card"><div class="sub">SAVED ${ymd(s.saved)} · ${s.pages || "?"} PAGES</div>
+      <a href="https://arxiv.org/abs/${esc(s.id)}" target="_blank" rel="noopener">${esc(s.title)}</a>
+      <div data-act="${esc(s.id)}">${paperActions(s.id, s.title, "")}</div></article>`).join("") + "</div>" : "";
+}
+
+async function fetchStatus(id) {
+  const r = await fetch(`/papers/${id}.json`, { cache: "no-store" });
+  if (r.ok) saved[id] = await r.json();
+}
+
+async function loadResearch() {
+  try {
+    research = await (await fetch("research.json", { cache: "no-store" })).json();
+    const lib = await fetch("/papers/library.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : []).catch(() => []);
+    const ids = new Set([...research.papers.map((p) => p.id), ...lib.map((e) => e.id)]);
+    await Promise.all([...ids].map((id) => fetchStatus(id).catch(() => {})));
+    const n = research.papers.length;
+    $("rstamp").textContent = `${n} PAPERS · ARXIV + HUGGING FACE · UPDATED ${new Date(research.generated_at).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }).toUpperCase()}`;
+    renderResearch();
+  } catch {
+    research = null;
+    $("rstamp").textContent = "NO SIGNAL — RESEARCH NOT BUILT YET";
+    $("rstamp").classList.add("stale");
+  }
+}
+
+$("view-research").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-save]");
+  if (!b || b.disabled) return;
+  const id = b.dataset.save;
+  b.disabled = true; b.textContent = "DOWNLOADING…";
+  const r = await fetch("/api/papers/save", { method: "POST", headers: { "Content-Type": "application/json" },
+                                              body: JSON.stringify({ id, title: b.dataset.title }) }).catch(() => null);
+  if (!r?.ok) { b.disabled = false; b.textContent = "FAILED — RETRY"; return; }
+  const poll = async () => {
+    await fetchStatus(id).catch(() => {});
+    document.querySelectorAll(`[data-act="${CSS.escape(id)}"]`).forEach((el) => {
+      el.innerHTML = paperActions(id, b.dataset.title, `https://arxiv.org/abs/${id}`);
+    });
+    if (!saved[id] || ["downloading", "reading"].includes(saved[id].status)) setTimeout(poll, 3000);
+  };
+  setTimeout(poll, 1500);
+});
+
+if (location.hash === "#research" || location.hash === "#news") location.replace("#/" + location.hash.slice(1));
+const hubReady = loadHub(); // header stats + streak on every screen; also feeds the boot log
+bootDone = runBoot(hubReady);
+route();
+
+// ── Boot screen ──
+function runBoot(ready) {
+  const b = $("boot");
+  if (!b) return Promise.resolve();
+  if (b.classList.contains("quick")) {
+    return new Promise((res) => setTimeout(() => { b.remove(); res(); }, 250)); // hub animates while the flash fades
+  }
+  return new Promise((resolve) => {
+    const log = $("boot-log");
+    let finished = false;
+    const finish = () => {
+      if (finished) return; finished = true;
+      b.classList.add("out"); resolve();
+      setTimeout(() => b.remove(), 380);
+    };
+    b.addEventListener("click", finish);
+    addEventListener("keydown", finish, { once: true });
+    setTimeout(finish, 5000); // never trap the user behind the boot screen
+
+    const out = (html) => { if (!finished) log.insertAdjacentHTML("beforeend", html + "\n"); };
+    const hex = () => Array.from({ length: 6 }, () => Math.floor(Math.random() * 0xffff).toString(16).padStart(4, "0")).join(" ");
+    const row = (tag, label, value) => {
+      const cls = { OK: "ok", WARN: "wn", FAIL: "fl" }[tag];
+      return `<span class="${cls}">[${tag === "OK" ? " OK " : tag}]</span> ${esc(label)} <span class="hx">${".".repeat(Math.max(2, 17 - label.length))}</span> <span class="hi">${esc(value)}</span>`;
+    };
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      out(`<span class="y">CN-OS v0.2</span>  //  THINKPAD X1 YOGA · I5-7300U · 16GB · UBUNTU 26.04`);
+      out(`<span class="hx">BIOS 0x7F1A · MEMTEST 16384MB ... PASS · ${new Date().toISOString()}</span>`);
+      for (let i = 0; i < 3; i++) { await sleep(55); out(`<span class="hx">0x${(0x7f1a00 + i * 0x40).toString(16)}  ${hex()}</span>`); }
+      await sleep(90); out(row("OK", "uplink", location.host.split(".")[0] + " · tailnet"));
+      const d = await Promise.race([ready.then(() => hubData), sleep(1500).then(() => null)]);
+      await sleep(80);
+      if (!d) {
+        out(row("FAIL", "laptop", "no response — using cached brief"));
+      } else {
+        out(row("OK", "local model", "qwen3:1.7b · ready"));
+        await sleep(80); out(row("OK", "editor", "hermes · deepseek"));
+        await sleep(80); out(row(d.news.ok ? "OK" : "WARN", "news.json", `${d.news.count} stories · ${hhmm(d.news.generated_at)}`));
+        await sleep(80); out(row(d.research.ok ? "OK" : "WARN", "research.json", `${d.research.count} papers · ${hhmm(d.research.generated_at)}`));
+        await sleep(80); out(row(d.system.hot ? "WARN" : "OK", "thermals", `${d.system.temp_c}°C · load ${d.system.load}`));
+        await sleep(80); out(row("OK", "streak", `${d.streak} day${d.streak === 1 ? "" : "s"}`));
+        await sleep(80); out(d.schedule ? row(d.schedule.ok ? "OK" : "WARN", "schedule", `${d.schedule.due_week} due this week`)
+                                        : row("WARN", "schedule", "module locked"));
+      }
+      await sleep(70); out(`<span class="hx">${hex()}  ${hex()}</span>`);
+      await sleep(160); out(`\n<span class="y">&gt; jack in</span> <span class="cur">&nbsp;</span>`);
+      await sleep(520); finish();
+    })();
+  });
+}
+
+fetch("news.json", { cache: "no-store" })
+  .then((r) => r.json())
+  .then((d) => {
+    data = d;
+    const when = new Date(d.generated_at);
+    const stale = Date.now() - when > 30 * 36e5;
+    const nSrc = new Set(d.items.flatMap((i) => (i.sources || [i]).map((s) => s.name || s.source))).size;
+    $("stamp").textContent = `${d.items.length} STORIES · ${nSrc} SOURCES · UPDATED ${when.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }).toUpperCase()}`;
+    $("stamp").classList.toggle("stale", stale);
+    if (stale) $("stamp").textContent += " · STALE";
+    if (d.briefing?.length) { $("brief-list").innerHTML = d.briefing.map((b) => `<li>${esc(b)}</li>`).join(""); $("brief").hidden = false; }
+    const order = ["Models", "Products", "Research", "Business", "Policy", "Tools", "Other"];
+    const cats = order.filter((c) => d.items.some((i) => i.category === c));
+    $("tabs").innerHTML = ["ALL", ...cats.map((c) => c.toUpperCase())].map((c) => `<button data-f="${c}">${c}</button>`).join("");
+    $("tabs").onclick = (e) => { if (e.target.dataset.f) { filter = e.target.dataset.f; render(); } };
+    $("foot").textContent = `SUMMARIES: ${String(d.model).toUpperCase()} (LOCAL) · EDITOR: ${String(d.edited_by).toUpperCase()}`;
+    render();
+  })
+  .catch(() => { $("stamp").textContent = "NO SIGNAL — BRIEF NOT BUILT YET"; $("stamp").classList.add("stale"); });
+</script>
+</body>
+</html>

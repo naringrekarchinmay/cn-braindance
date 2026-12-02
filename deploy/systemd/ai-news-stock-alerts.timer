@@ -1,0 +1,9 @@
+[Unit]
+Description=Stock big-move check every 30 min during market hours
+
+[Timer]
+OnCalendar=Mon..Fri 09:45
+OnCalendar=Mon..Fri 10..15:00,30
+
+[Install]
+WantedBy=timers.target

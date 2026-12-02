@@ -1,0 +1,18 @@
+[Unit]
+Description=CN Braindance research picks (arXiv + Hugging Face, Hermes editor)
+StartLimitIntervalSec=2h
+StartLimitBurst=4
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@APP_DIR@
+ExecStartPre="@APP_DIR@/wait_net.sh"
+ExecStart="@APP_DIR@/.venv/bin/python" "@APP_DIR@/research.py"
+StandardOutput=append:@APP_DIR@/logs/research.log
+StandardError=inherit
+Nice=10
+Restart=on-failure
+RestartSec=5min
+TimeoutStartSec=30min

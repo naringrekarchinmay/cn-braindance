@@ -1,0 +1,35 @@
+{
+  "about": "ML student who builds applied projects: forecasting, healthcare risk models, recommenders and LLM apps. Wants practical methods plus the most important new AI papers.",
+  "projects": {
+    "my-forecasting-project": "time-series forecasting with honest evaluation and prediction intervals",
+    "my-llm-app": "RAG chatbot over PDFs, embeddings, vector search"
+  },
+  "arxiv_queries": [
+    [
+      "EHR / clinical risk",
+      "(abs:\"electronic health records\" OR abs:readmission OR abs:multimorbidity OR abs:\"clinical risk prediction\") AND (cat:cs.LG OR cat:stat.ML OR cat:cs.AI)"
+    ],
+    [
+      "Forecasting",
+      "(abs:\"time series forecasting\" OR abs:\"conformal prediction\" OR abs:\"probabilistic forecasting\") AND (cat:cs.LG OR cat:stat.ML)"
+    ],
+    [
+      "Explainable ML",
+      "(abs:\"explainable\" OR abs:SHAP OR abs:interpretability) AND abs:tabular AND (cat:cs.LG OR cat:stat.ML)"
+    ],
+    [
+      "Recommenders",
+      "(abs:\"recommender system\" OR abs:\"recommendation\") AND (cat:cs.IR OR cat:cs.LG)"
+    ],
+    [
+      "RAG / LLM apps",
+      "(abs:\"retrieval-augmented generation\" OR abs:RAG OR abs:\"LLM-as-a-judge\" OR abs:\"code review\") AND (cat:cs.CL OR cat:cs.AI OR cat:cs.SE)"
+    ],
+    [
+      "Sports analytics",
+      "(abs:\"sports analytics\" OR abs:motorsport OR abs:\"Formula 1\" OR abs:racing) AND (cat:cs.LG OR cat:stat.ML OR cat:stat.AP)"
+    ]
+  ],
+  "picks_for_you": 5,
+  "picks_trending": 3
+}

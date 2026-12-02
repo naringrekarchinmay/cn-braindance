@@ -1,0 +1,14 @@
+[Unit]
+Description=CN Braindance schedule sync + deadline reminders (local only)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@APP_DIR@
+ExecStartPre="@APP_DIR@/wait_net.sh"
+ExecStart="@APP_DIR@/.venv/bin/python" "@APP_DIR@/schedule.py"
+StandardOutput=append:@APP_DIR@/logs/schedule.log
+StandardError=inherit
+Nice=10
+TimeoutStartSec=5min

@@ -1,0 +1,16 @@
+[Unit]
+Description=CN-OS Discord bot (local Qwen via Ollama)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+WorkingDirectory=@APP_DIR@
+ExecStart="@APP_DIR@/.venv/bin/python" "@APP_DIR@/discord_bot.py"
+StandardOutput=append:@APP_DIR@/logs/discord.log
+StandardError=append:@APP_DIR@/logs/discord.log
+Restart=always
+RestartSec=30
+Nice=5
+
+[Install]
+WantedBy=default.target

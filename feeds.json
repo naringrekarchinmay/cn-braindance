@@ -1,0 +1,15 @@
+[
+  {"name": "TechCrunch",        "url": "https://techcrunch.com/category/artificial-intelligence/feed/"},
+  {"name": "The Verge",         "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"},
+  {"name": "MIT Tech Review",   "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"},
+  {"name": "Ars Technica",      "url": "https://arstechnica.com/ai/feed/"},
+  {"name": "OpenAI",            "url": "https://openai.com/news/rss.xml"},
+  {"name": "Google AI",         "url": "https://blog.google/technology/ai/rss/"},
+  {"name": "Google DeepMind",   "url": "https://deepmind.google/blog/rss.xml"},
+  {"name": "Hugging Face",      "url": "https://huggingface.co/blog/feed.xml"},
+  {"name": "The Decoder",       "url": "https://the-decoder.com/feed/"},
+  {"name": "MarkTechPost",      "url": "https://www.marktechpost.com/feed/"},
+  {"name": "Simon Willison",    "url": "https://simonwillison.net/atom/everything/", "keywords": true},
+  {"name": "Wired",             "url": "https://www.wired.com/feed/tag/ai/latest/rss"},
+  {"name": "Hacker News",       "url": "https://hnrss.org/frontpage", "keywords": true}
+]

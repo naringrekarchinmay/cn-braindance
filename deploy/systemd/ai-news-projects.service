@@ -1,0 +1,18 @@
+[Unit]
+Description=CN Braindance GitHub projects snapshot (Hermes notes)
+StartLimitIntervalSec=2h
+StartLimitBurst=4
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@APP_DIR@
+ExecStartPre="@APP_DIR@/wait_net.sh"
+ExecStart="@APP_DIR@/.venv/bin/python" "@APP_DIR@/projects.py"
+StandardOutput=append:@APP_DIR@/logs/projects.log
+StandardError=inherit
+Nice=10
+Restart=on-failure
+RestartSec=5min
+TimeoutStartSec=20min

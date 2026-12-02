@@ -1,0 +1,31 @@
+# Allowlist: ignore everything, then opt specific files back in.
+# New files stay private until they're added here on purpose.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+
+# code
+!/*.py
+!/wait_net.sh
+
+# public config + templates (the real configs are personal and stay local)
+!/feeds.json
+!/*.example.json
+
+# web app (only the shell, never the generated data)
+/site/*
+!/site/
+!/site/index.html
+!/site/sw.js
+!/site/manifest.webmanifest
+!/site/icon-*.png
+!/site/designs.html
+
+# deploy + docs
+!/deploy/
+!/docs/
+
+# never, even if matched above
+__pycache__/
+config.local.json

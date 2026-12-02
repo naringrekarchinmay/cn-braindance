@@ -1,0 +1,11 @@
+[Unit]
+Description=Hermes Agent web dashboard (127.0.0.1:9119, reached via tailscale serve :8443)
+
+[Service]
+ExecStart=%h/.local/bin/hermes dashboard --host 127.0.0.1 --port 9119 --no-open --skip-build
+Restart=on-failure
+RestartSec=20
+Nice=5
+
+[Install]
+WantedBy=default.target

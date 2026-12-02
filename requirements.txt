@@ -1,0 +1,6 @@
+pywebpush>=2.5.0
+py-vapid>=1.9.6
+pypdf>=6.19.0
+icalendar>=7.3.2
+recurring-ical-events>=3.8.2
+discord.py>=2.7.1

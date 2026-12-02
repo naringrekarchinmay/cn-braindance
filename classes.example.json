@@ -1,0 +1,28 @@
+{
+  "_help": "Weekly class timetable (Canvas doesn't list class sessions). Times are local. Add a meeting link as \"link\" so the reminder opens it. Put holiday/break dates (YYYY-MM-DD) in \"skip\". Set \"reminder_min\" to 0 to turn class reminders off.",
+  "term_start": "2027-01-20",
+  "term_end": "2027-05-10",
+  "reminder_min": 30,
+  "skip": [
+    "2027-03-16",
+    "2027-03-17"
+  ],
+  "classes": [
+    {
+      "course": "CS 101",
+      "weekday": "Mon",
+      "start": "18:00",
+      "end": "19:30",
+      "where": "Online",
+      "link": null
+    },
+    {
+      "course": "STAT 200",
+      "weekday": "Thu",
+      "start": "10:00",
+      "end": "11:15",
+      "where": "Room 204",
+      "link": null
+    }
+  ]
+}

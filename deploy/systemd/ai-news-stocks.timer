@@ -1,0 +1,9 @@
+[Unit]
+Description=Stock briefing weekdays at 2:00 PM
+
+[Timer]
+OnCalendar=Mon..Fri 14:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

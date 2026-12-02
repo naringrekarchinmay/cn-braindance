@@ -1,0 +1,18 @@
+[Unit]
+StartLimitIntervalSec=2h
+StartLimitBurst=4
+Description=Build AI Morning Brief (fetch + summarize with Ollama)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@APP_DIR@
+ExecStartPre="@APP_DIR@/wait_net.sh"
+ExecStart=/usr/bin/python3 "@APP_DIR@/build_digest.py"
+StandardOutput=append:@APP_DIR@/logs/news.log
+StandardError=inherit
+Nice=10
+Restart=on-failure
+RestartSec=5min
+TimeoutStartSec=45min

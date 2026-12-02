@@ -1,0 +1,9 @@
+[Unit]
+Description=CN Braindance research picks daily at 4:40
+
+[Timer]
+OnCalendar=*-*-* 04:40:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
